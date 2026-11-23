@@ -1,4 +1,6 @@
-/* ------ h ------ */
+/* Keep rendered article styles isolated from site navigation and components. */
+@scope (.markdown-content) {
+/* ------ headings ------ */
 h1 {
     margin-top: 1rem;
     margin-bottom: 1rem;
@@ -323,4 +325,5 @@ hr {
 img {
     transform: scale(0.9);
     border-radius: 10px;
+}
 }

@@ -1,87 +1,73 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Scanlines from '../components/Scanlines.astro';
 import Loader from '../components/Loader.astro';
-
 import Page2D from '../components/page2d.astro';
 import Page3D from '../components/page3d.astro';
 
-import '../styles/css3d.css'
+import '../styles/css3d.css';
+import '../styles/anim.css';
 ---
 
 <Layout>
-	<!-- MainNavigation -->
-	<div class="absolute top-0 left-0 w-full px-4 md:px-10 flex justify-between align-middle z-999">
-        <button class="font-bold my-4" onclick="location.href='/';">ICRACK</button>
+	<header class="site-header">
+		<a class="site-brand" href="/" aria-label="ICRACK 首頁">ICRACK</a>
 
-        <!-- MenuBar -->
-        <div class="flex gap-6">
-            <button id="home-button" class="my-4 text-white/60 hover:text-white filter hover:drop-shadow-[0_0_6px_white] duration-200 hidden sm:block">HOME</button>
-            <button id="about-button" class="my-4 text-white/60 hover:text-white filter hover:drop-shadow-[0_0_6px_white] duration-200">ABOUT</button>
-            <button id="notes-button" class="my-4 text-white/60 hover:text-white filter hover:drop-shadow-[0_0_6px_white] duration-200">LIVE</button>
-            <button id="friends-button" class="my-4 text-white/60 hover:text-white filter hover:drop-shadow-[0_0_6px_white] duration-200">FRIENDS</button>
+		<nav class="main-navigation" aria-label="主要導覽">
+			<button id="home-button" type="button" data-section-target="home" class="navigation-link home-navigation">HOME</button>
+			<button id="about-button" type="button" data-section-target="about" class="navigation-link">ABOUT</button>
+			<button id="notes-button" type="button" data-section-target="live" class="navigation-link">LIVE</button>
+			<button id="friends-button" type="button" data-section-target="friends" class="navigation-link">FRIENDS</button>
 
-            <input id="switch-2d-3d" type="checkbox" class="h-0 w-0 hidden"/>
-            <label id="label-for-switch-2d-3d" for="switch-2d-3d" class="relative flex gap-4 bg-zinc-600/35 rounded-sm my-4 px-2 py-1">
-                <span class="select-none">2D</span>
-                <span class="select-none">3D</span>
-            </label>
-        </div>
-	</div>
+			<div class="view-switch">
+				<input id="switch-2d-3d" type="checkbox" role="switch" aria-label="切換 2D 與 3D 檢視" />
+				<label id="label-for-switch-2d-3d" for="switch-2d-3d">
+					<span>2D</span><span>3D</span>
+				</label>
+			</div>
+		</nav>
+	</header>
 
-	<!-- <Scanlines/> -->
-	<Loader/>
+	<Loader />
 
-    <div id="page2d" class="w-full h-full px-12 overflow-y-scroll overflow-x-hidden" style="display: block;">
-        <Page2D/>
-    </div>
-
-    <div id="page3d" class="w-full h-full" style="display: none;">
-        <Page3D/>
-    </div>
-    
+	<main>
+		<div id="page2d" class="page-view page-view-2d" aria-label="2D 檢視">
+			<Page2D />
+		</div>
+		<div id="page3d" class="page-view page-view-3d" aria-label="3D 檢視" hidden>
+			<Page3D />
+		</div>
+	</main>
 </Layout>
 
 <script src="../scripts/main.js"/>
-<!-- <script src="../scripts/background.js"/> -->
+
 
 <script>
-    const switch2D3D = document.getElementById('switch-2d-3d');
-    const page2d = document.getElementById('page2d');
-    const page3d = document.getElementById('page3d');
+	const switchControl = document.querySelector<HTMLInputElement>('#switch-2d-3d');
+	const page2d = document.querySelector<HTMLElement>('#page2d');
+	const page3d = document.querySelector<HTMLElement>('#page3d');
+	const sectionButtons = document.querySelectorAll<HTMLButtonElement>('[data-section-target]');
 
-    switch2D3D?.addEventListener('change', () => {
-        if (switch2D3D.checked) {
-            page2d?.setAttribute('style', 'display: none;');
-            page3d?.setAttribute('style', 'display: block;');
-            // document.body.style.filter = 'invert(1)';
-            // document.body.style.filter = 'invert(0)';
-        } else {
-            page2d?.setAttribute('style', 'display: block;');
-            page3d?.setAttribute('style', 'display: none;');
-            // document.body.style.filter = 'invert(1)';
-            // document.body.style.filter = 'invert(0)';
-        }
-    });
+	function setView(is3d: boolean) {
+		if (!page2d || !page3d) return;
 
-const homeButton = document.getElementById("home-button");
-const aboutButton = document.getElementById("about-button");
-const notesButton = document.getElementById("notes-button");
-const friendsButton = document.getElementById("friends-button");
+		page2d.hidden = is3d;
+		page3d.hidden = !is3d;
+		page2d.setAttribute('aria-hidden', String(is3d));
+		page3d.setAttribute('aria-hidden', String(!is3d));
+		document.body.dataset.view = is3d ? '3d' : '2d';
+	}
 
-homeButton?.addEventListener("click", () => {
-    page2d?.scrollTo({ top: 0, behavior: "smooth" });
-});
+	switchControl?.addEventListener('change', () => setView(switchControl.checked));
 
-aboutButton?.addEventListener("click", () => {
-    page2d?.scrollTo({ top: window.innerHeight*0.8 + 96 + 14, behavior: "smooth" });
-});
+	sectionButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			const section = document.querySelector<HTMLElement>(`[data-page-section="${button.dataset.sectionTarget}"]`);
+			if (!section) return;
 
-notesButton?.addEventListener("click", () => {
-    page2d?.scrollTo({ top: window.innerHeight*0.8*2 + 96*2 + 14*2, behavior: "smooth" });
-});
+			if (switchControl?.checked) return;
 
-friendsButton?.addEventListener("click", () => {
-    page2d?.scrollTo({ top: window.innerHeight*0.8*3 + 96*3 + 14*3, behavior: "smooth" });
-});
+			section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		});
+	});
 </script>

@@ -1,71 +1,185 @@
 ---
 ---
 
+<div id="loader" class="boot-loader block fixed z-999 w-full h-full bg-black duration-600 ease-in" role="status" aria-label="Loading website">
+	<main class="absolute top-[46%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-full p-20" aria-label="Loading progress">
+		<div class="boot-heading">
+			<span>INITIALIZATION</span>
+			<span id="loader-status">WAITING FOR RESOURCES</span>
+		</div>
 
-<div id="loader" class="flex absolute w-full h-full items-center justify-center z-999 duration-500 bg-black pb-20 pt-10">
-    <div class="relative w-175 min-w-[75vw] max-w-[90vw]">
+        <div class="boot-progress-meta">
+			<span>LOADING PROGRESS</span>
+			<span><span id="percent">0</span><span class="boot-percent">%</span></span>
+		</div>
 
-        <div class="text-2xl font-bold mb-6">
-            LOADING - <span id="percent">0</span>%
-        </div>
+        <div
+			class="boot-progress-track"
+			role="progressbar"
+			aria-label="Website loading progress"
+			aria-valuemin="0"
+			aria-valuemax="100"
+			aria-valuenow="0">
+			<div id="bar" class="boot-progress-bar"></div>
+		</div>
+        
 
-        <div class="relative w-full h-8 border-2 border-zinc-600 overflow-hidden">
-            <div id="bar" class="relative h-full w-0 bg-white"></div>
-        </div>
-    </div>
+		<div id="loader-log" class="boot-log" role="log" aria-live="polite" aria-relevant="additions text">
+			<p class="log-line"><span class="log-time">00:00:00</span><span class="log-prefix">&gt;</span><span>Starting boot sequence...</span></p>
+		</div>
+		
+	</main>
+	<div class="absolute bottom-8 left-[50%] -translate-x-1/2 text-zinc-500 font-mono text-sm animate-[breathe_1s_ease-in-out_infinite]" aria-hidden="true">SYSTEM BOOTING</div>
 </div>
 
+<style>
+	.boot-loader.is-complete { opacity: 0; pointer-events: none; }
+
+	.boot-heading, .boot-progress-meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		color: #888;
+		font-size: 0.68rem;
+		letter-spacing: 0.12em;
+	}
+
+	.boot-divider { padding-inline: 0.4rem; color: #555; }
+	#loader-status { color: #aaa; text-align: right; }
+
+	.boot-log {
+		display: flex;
+		flex-direction: column;
+		gap: 0.65rem;
+		height: clamp(150px, 28vh, 250px);
+		overflow: hidden;
+		margin-top: clamp(2rem, 8vh, 5rem);
+		mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 100%);
+	}
+
+	.log-line { display: flex; gap: 0.85rem; flex: 0 0 auto; margin: 0; color: #ddd; font-size: clamp(0.75rem, 1.6vw, 0.9rem); line-height: 1.45; animation: log-enter 160ms ease-out both; }
+	.log-time { color: #666; }
+	.log-prefix { color: #fff; }
+	.log-line.is-success { color: #fff; }
+	.log-line.is-muted { color: #777; }
+
+	.boot-progress-meta { margin: 1.5rem 0 0.7rem; color: #888; }
+	#percent { color: #fff; font-size: 1rem; }
+	.boot-percent { margin-left: 0.15rem; color: #888; }
+	.boot-progress-track { height: 3px; overflow: hidden; background: #272727; }
+	.boot-progress-bar { width: 0; height: 100%; background: #fff; box-shadow: 0 0 14px rgb(255 255 255 / 60%); transition: width 120ms linear; }
+
+	.boot-title-cursor { margin-left: 0.2em; }
+
+	/* @media (prefers-reduced-motion: reduce) {
+		.boot-screen, .boot-title, .log-line { animation: none; }
+		.boot-progress-bar { transition: none; }
+	}
+
+	@media (max-width: 600px) {
+		.boot-screen { left: 1.25rem; width: calc(100vw - 2.5rem); }
+		.boot-heading, .boot-progress-meta { font-size: 0.58rem; }
+		.boot-title { letter-spacing: 0.2em; }
+	} */
+</style>
+
 <script>
-    const bar = document.getElementById("bar");
-    const percent = document.getElementById("percent");
-    const loader = document.getElementById("loader");
-    
-    let progress = 0;
-    let pageReady = false;
-    
-    function sleep(ms: number){
-        return new Promise(resolve =>
-            setTimeout(resolve, ms)
-        );
-    }
+	const loader = document.querySelector<HTMLElement>('#loader');
+	const log = document.querySelector<HTMLElement>('#loader-log');
+	const bar = document.querySelector<HTMLElement>('.boot-progress-bar');
+	const progressTrack = document.querySelector<HTMLElement>('.boot-progress-track');
+	const percent = document.querySelector<HTMLElement>('#percent');
+	const status = document.querySelector<HTMLElement>('#loader-status');
 
-    window.addEventListener("load", async() => {
-    
-        pageReady = true;
-        while(progress < 15){
-            progress += 2;
-            updateBar();
-            await sleep(10);
-        }
+	const messages = [
+		'Loading site configuration',
+		'Establishing secure connection',
+		'Loading interaction modules',
+		'Syncing projects and notes',
+		'Initializing 3D scene',
+		'Processing visual assets',
+		'Checking page integrity',
+		'Preparing user interface',
+	];
 
-        await sleep(400);
+	let progress = 0;
+	let messageIndex = 0;
+	let resourcesReady = false;
+	let lastLogAt = 0;
+	let animationFrame = 0;
+	let lastFrameAt = 0;
 
-        const finish = setInterval(()=>{
-    
-            progress += 4;
-    
-            if(progress >= 100){
-                progress = 100;
-                updateBar();
-    
-                clearInterval(finish);
-    
-                setTimeout(()=>{
-                    if(loader) loader.style.opacity = "0%";
-                },10);
+	function addLog(message: string, state: 'normal' | 'success' | 'muted' = 'normal') {
+		if (!log) return;
 
-                setTimeout(()=>{
-                    if(loader) loader.style.display = "none";
-                },200);
-            }
-    
-            updateBar();
-    
-        },10);
-    });
-    
-    function updateBar(){
-        if(bar) bar.style.width = progress + "%";
-        if(percent) percent.textContent = Math.floor(progress).toString();
-    }
+		const line = document.createElement('p');
+		line.className = `log-line${state === 'normal' ? '' : ` is-${state}`}`;
+		const time = document.createElement('span');
+		time.className = 'log-time';
+		time.textContent = new Date().toLocaleTimeString('en-GB', { hour12: false });
+		const prompt = document.createElement('span');
+		prompt.className = 'log-prefix';
+		prompt.textContent = state === 'success' ? ' ✓ ' : '> ';
+		const text = document.createElement('span');
+		text.textContent = message;
+		line.append(time, prompt, text);
+		log.append(line);
+		while (log.children.length > 5) log.firstElementChild?.remove();
+	}
+
+	function updateProgress(nextProgress: number) {
+		progress = Math.min(100, Math.max(progress, nextProgress));
+		if (bar) bar.style.width = `${progress}%`;
+		if (percent) percent.textContent = `${Math.floor(progress)}`;
+		progressTrack?.setAttribute('aria-valuenow', `${Math.floor(progress)}`);
+	}
+
+	function animateProgress(time: number) {
+		if (!lastFrameAt) lastFrameAt = time;
+		const elapsed = Math.min(time - lastFrameAt, 80);
+		lastFrameAt = time;
+
+		if (resourcesReady) {
+			updateProgress(progress + elapsed * 0.2);
+		} else if (progress < 92) {
+			updateProgress(progress + elapsed * 0.008 * (1 - progress / 95));
+		}
+
+		if (progress >= 100) {
+			updateProgress(100);
+			if (status) status.textContent = 'ALL SYSTEMS READY';
+			addLog('All modules ready. Welcome back.', 'success');
+            // loader?.classList.add('is-complete')
+			window.setTimeout(() => loader?.classList.add('is-complete'), 100);
+			return;
+		}
+
+		if (time - lastLogAt > 100) {
+			lastLogAt = time;
+			if (progress >= 90) {
+			addLog(messageIndex % 2 === 0 ? 'Waiting for resource response' : 'Verifying loading services', 'muted');
+				messageIndex += 1;
+			} else if (progress < 89) {
+				addLog(messages[messageIndex % (messages.length - 1)]);
+				messageIndex += 1;
+			} else {
+				addLog(messageIndex % 2 === 0 ? 'Waiting for resource response' : 'Checking loading status', 'muted');
+				messageIndex += 1;
+			}
+		}
+
+		animationFrame = window.requestAnimationFrame(animateProgress);
+	}
+
+	addLog('Starting boot sequence...');
+	animationFrame = window.requestAnimationFrame(animateProgress);
+
+	window.addEventListener('load', () => {
+		resourcesReady = true;
+		if (status) status.textContent = 'FINALIZING SYSTEM';
+		addLog('Resources loaded. Launching interface.', 'success');
+	}, { once: true });
+
+	window.addEventListener('pagehide', () => window.cancelAnimationFrame(animationFrame), { once: true });
 </script>

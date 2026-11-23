@@ -5,11 +5,10 @@ import notes from "../data/notes.json" with { type: "json" };
 import projects from "../data/projects.json" with { type: "json" };
 import works from "../data/works.json" with { type: "json" };
 
-import "../styles/css3d.css";
 ---
 
 <svg
-    class="triangle-grid"
+    class="fixed w-full h-full pointer-events-none z-[-1] opacity-10 text-white glitch"
     width="100%"
     height="100%"
     xmlns="http://www.w3.org/2000/svg"
@@ -38,38 +37,50 @@ import "../styles/css3d.css";
     <rect width="100%" height="100%" fill="url(#trianglePattern)"></rect>
 </svg>
 
-<div class="relative mt-14 h-[80%] w-full">
+<div class="fixed w-full h-full pointer-events-none z-999 opacity-30"
+    style="background: repeating-linear-gradient(0deg, rgba(0,0,0,.5) 0 1px, transparent 1px 3px);"></div>
+
+<section class="relative mt-14 h-[80%] w-full" data-page-section="home" aria-labelledby="home-title">
     <div class="page-title">
         01
-        <h3 class="text-lg">Home Page</h3>
+        <h3 id="home-title" class="text-lg">Home Page</h3>
     </div>
 
-    <div class="h-full w-full float-in">
-        <div id="logo2d" class="absolute top-[48%] w-full scale-90 -translate-y-[50%]"></div>
+    <div class="absolute top-[48%] w-full scale-90 -translate-y-[50%]">
+        <h1 class="glitch text-center text-9xl/20 font-orbitron font-black" data-text="ICRACK">
+            ICRACK
+            
+        </h1>
+        <p class="text-zinc-100 mt-4 text-center text-2xl font-orbitron">Welcome to My Website</p>
+    </div>
+    
+
+    <div class="h-full w-full">
+        <!-- <div id="logo2d" class="absolute top-[48%] w-full scale-90 -translate-y-[50%]"></div> -->
     </div>
 
-    <div class="last-update-container float-in">
+    <div class="last-update-container">
         Last Update
-        <h3 class="last-update-date float-in">May 2026</h3>
+        <h3 class="last-update-date">May 2026</h3>
     </div>
 
-    <div class="social-link-container float-in">
-        <a class="social-link" href="https://discord.gg/GWEmUwaSFG" target="_blank">
+    <div class="social-link-container">
+        <a class="social-link" href="https://discord.gg/GWEmUwaSFG" target="_blank" rel="noopener noreferrer">
             <span class="fa-brands fa-discord"></span>
             <span class="">Discord</span>
         </a>
 
-        <a class="social-link" href="https://github.com/lbc0841" target="_blank">
+        <a class="social-link" href="https://github.com/lbc0841" target="_blank" rel="noopener noreferrer">
             <span class="fa-brands fa-github"></span>
             <span class="">GitHub</span>
         </a>
      </div>
-</div>
+</section>
 
-<div class="relative mt-24 h-[90%] w-full">
+<section class="relative mt-24 h-[90%] w-full" data-page-section="about" aria-labelledby="about-title">
     <div class="page-title">
         02
-        <h3 class="text-lg">About Me</h3>
+        <h3 id="about-title" class="text-lg">About Me</h3>
     </div>
 
     <div class="absolute w-[26%] top-[26%] left-0 float-in">
@@ -89,11 +100,11 @@ import "../styles/css3d.css";
 
     <div class="absolute w-[74%] top-20 right-0">
 
-        <div class="group relative border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white duration-150 float-in">
+        <div class="group relative border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
             <h2 class="text-2xl">&gt; WORKS</h2>
             {
                 works.map((w) => (
-                    <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 duration-100" href={w.url} target="_blank">
+                    <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={w.url} target="_blank" rel="noopener noreferrer">
                         <h3 class="text-lg/tight">{w.title}<br/>
                             <span class="text-xs text-zinc-500">{w.desc}</span>
                         </h3>
@@ -103,17 +114,17 @@ import "../styles/css3d.css";
                 ))
             }
             
-            <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white duration-150"
+            <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white transition-opacity duration-150"
                 href="https://lbc0841.github.io/works">
                 View More
             </a>          
         </div>
 
-        <div class="group relative mt-14 border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white duration-150 float-in">
+        <div class="group relative mt-14 border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
             <h2 class="text-2xl">&gt; NOTES</h2>
             {
                 notes.map((n) => (
-                    <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 duration-100" href={n.url} target="_blank">
+                    <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={n.url} target="_blank" rel="noopener noreferrer">
                         <h3 class="text-lg/tight">{n.title}<br/>
                             <span class="text-xs text-zinc-500">{n.desc}</span>
                         </h3>
@@ -122,18 +133,18 @@ import "../styles/css3d.css";
                     </a>
                 ))
             }
-            <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white duration-150"
+            <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white transition-opacity duration-150"
                 href="https://lbc0841.github.io/notes">
                 View More
             </a> 
         </div>
         
 
-        <div class="group relative mt-14 border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white duration-150 float-in">
+        <div class="group relative mt-14 border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
             <h3 class="text-2xl">&gt; PROJECTS</h3>
             {
                 projects.map((p) => (
-                    <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 duration-100" href={p.url} target="_blank">
+                    <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={p.url} target="_blank" rel="noopener noreferrer">
                         <h3 class="text-lg/tight">{p.title}<br/>
                             <span class="text-xs text-zinc-500">{p.desc}</span>
                         </h3>
@@ -142,26 +153,30 @@ import "../styles/css3d.css";
                     </a>
                 ))
             }
-            <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white duration-150"
+            <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white transition-opacity duration-150"
                 href="https://lbc0841.github.io/projects">
                 View More
             </a> 
         </div>
     </div>
-</div>
+</section>
 
-<div class="relative mt-24 h-[80%] w-full">
+<section class="relative mt-24 h-[80%] w-full" data-page-section="live" aria-labelledby="live-title">
     <div class="page-title">
         03
-        <h3 class="text-lg">My Live</h3>
+        <h3 id="live-title" class="text-lg">My Live</h3>
     </div>
 
     <div class="live-container">
         {
             live.map((l) => (
                 <div class="live-item float-in">
-                    <div
+                    {/* <div
                         class="live-img"
+                        style={`background: url("${l.image}"); background-size: cover; background-position: center;`}
+                    /> */}
+                    <div
+                        class="live-img glitch"
                         style={`background: url("${l.image}"); background-size: cover; background-position: center;`}
                     />
                     <div class="live-content">{l.name}</div>
@@ -169,18 +184,18 @@ import "../styles/css3d.css";
             ))
         }
     </div>
-</div>
+</section>
 
-<div class="relative mt-24 h-[80%] w-full">
+<section class="relative mt-24 h-[80%] w-full" data-page-section="friends" aria-labelledby="friends-title">
     <div class="page-title">
         04
-        <h3 class="text-lg">My Friends</h3>
+        <h3 id="friends-title" class="text-lg">My Friends</h3>
     </div>
 
     <div class="friends-container">
         {
             friends.map((f) => (
-                <a class="friend float-in" href={f.url} target="_blank">
+                <a class="friend float-in" href={f.url} target="_blank" rel="noopener noreferrer">
                     <img class="h-full" src={f.avatar} alt={f.name} />
                     <div class="w-full hidden sm:block">
                         <h3 class="name">{f.name}</h3>
@@ -190,7 +205,7 @@ import "../styles/css3d.css";
             ))
         }
     </div>
-</div>
+</section>
 
 <div class="relative mt-16 w-full">
     <h3 class="absolute bottom-2 left-2 text-sm text-zinc-500">
@@ -202,13 +217,16 @@ import "../styles/css3d.css";
 </div>
 
 <script>
-    window.addEventListener("load", function () {
-        lottie.loadAnimation({
-            container: logo2d,
+    window.addEventListener("load", () => {
+        const logo = document.querySelector<HTMLElement>("#logo2d");
+        if (!logo || !window.lottie) return;
+
+        window.lottie.loadAnimation({
+            container: logo,
             renderer: "svg",
             loop: false,
             autoplay: true,
             path: "/lottie/logo.json",
         });
-    });
+    }, { once: true });
 </script>

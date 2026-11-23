@@ -1,13 +1,14 @@
 ---
-import Timeline from '../components/Timeline.astro';
-
-import '../styles/css3d.css'
 ---
 
 <div>
-    <Timeline/>
+    <!-- <Timeline/> -->
+    <div id="timeline-container" class="absolute bottom-0 h-20 w-full z-999">
+        <canvas id="position-line" class="h-20 w-full z-999"></canvas>
+        <script src="../scripts/position_line.js"/>
+    </div>
 
-    <h3 class="absolute bottom-2 left-2 text-sm text-zinc-500">Powered by Astro / Three.js</h3>
-    <h3 class="absolute bottom-2 right-2 text-sm text-zinc-500">Scroll Your Wheel</h3>
+    <p class="absolute bottom-2 left-4 text-zinc-500 text-sm">Powered by Astro / Three.js</p>
+    <p class="absolute bottom-2 right-4 text-zinc-500 text-sm">Scroll Your Wheel</p>
 </div>
 

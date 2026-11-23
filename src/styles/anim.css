@@ -1,148 +1,93 @@
-@keyframes anim-loading {
-    0%{
-        stroke-dashoffset: 0;
-        transform: rotateZ(-45deg);
-    }
-    30%{
-        stroke-dashoffset: 100;
-        transform: rotateZ(45deg);
-    }
-
-    70%{
-        transform: rotateZ(45deg);
-        stroke-dashoffset: 200;
-    }
-    100%{
-        transform: rotateZ(45deg);
-        stroke-dashoffset: 200;
-    }
+/* obj enter anim - float-in */
+.float-in {
+    opacity: 0;
+    transform: translateY(60px) scaleY(0.5);
+    transition: all 0.6s ease;
+}
+.float-in.show {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
 }
 
-/* entering-page */
-@keyframes anim-entering-page {
-    0%{
-        opacity: 0;
-        transform: scale(1.02);
+/* @keyframes float-in { 
+    0%, 100% {
+        opacity: 0.4;
+        text-shadow: 0 0 5px rgb(255 255 255 / 18%);
     }
-    100%{
+    50% { 
         opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* zoom-in */
-.et-zoom-in {
-    vertical-align: top;
-    animation: none;
-    visibility: hidden;
-    transform-origin: 50% 50%;
-}
-
-@keyframes anim-et-zoom-in {
-    0%{
-        opacity: 0;
-        transform: scale(0.6, 0);
-    }
-    100%{
-        opacity: 1;
-        transform: scale(1, 1);
-    }
-}
-
-/* float-in */
-.et-float-in {
-    vertical-align: top;
-    animation: none;
-    visibility: hidden;
-    transform-origin: 50% 50%;
-}
-
-@keyframes anim-et-float-in {
-    0%{
-        opacity: 0;
-        transform: translateY(60px);
-    }
-    50%{
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    100%{
-        opacity: 1;
-        transform: translateY(0px);
-    }
-}
-
-/* entering-path */
-@keyframes anim-et-path {
-    0% {
-        stroke-dashoffset: 400;
-    }
-    100% {
-        stroke-dashoffset: 0;
-    }
-}
-
-/* entering-progress */
-.et-progress{
-    animation: none;
-}
-
-@keyframes anim-et-progress {
-    0% {
-        transform: scaleX(0);
-    }
-    100% {
-        transform: scaleX(1);
-    }
-}
-
-/* entering-shaking */
-#light-bulb {
-    animation: none;
-    transform-origin: 50% 0%;
-    visibility: hidden;
-}
-
-@keyframes anim-et-swing {
-    0%   { transform: rotate(150deg); }
-    30%  { transform: rotate(-50deg); }
-    50%  { transform: rotate(30deg); }
-    70%  { transform: rotate(-15deg); }
-    85%  { transform: rotate(8deg); }
-    100% { transform: rotate(0deg); }
-}
-
-/* @keyframes anim-et-shaking {
-    0%{
-        opacity: 0;
-        transform: scale(0.6, 0);
-    }
-    100%{
-        opacity: 1;
-        transform: scale(1, 1);
-    }
+        text-shadow: 0 0 22px rgb(255 255 255 / 75%); 
+    } 
 } */
 
-/* cursor-particle */
-.cursor-particle {
+/* glitch anim*/
+@keyframes breathe { 
+    0%, 100% {
+        opacity: 0.4;
+        text-shadow: 0 0 5px rgb(255 255 255 / 18%);
+    }
+    50% { 
+        opacity: 1;
+        text-shadow: 0 0 22px rgb(255 255 255 / 75%); 
+    } 
+}
+
+/* glitch anim*/
+.glitch{
+    text-shadow: -3px 0 #ff1744,3px 0 #00e5ff,0 0 18px rgba(255,235,90,.45);
+    animation: jitter 3s steps(1) infinite
+}
+.glitch::before,.glitch::after{
+    content: attr(data-text);
     position: absolute;
-    animation: anim-cursor-particle 1s ease-out;
-
-    z-index: 999;
-    pointer-events: none;
+    inset: 0;
+    overflow: hidden;
+}
+.glitch::before{
+    color: #2b4bff;
+    left: calc(-4px - var(--k,0)*2px);
+    mix-blend-mode: screen;
+    animation: slice1 2.4s steps(1) infinite;
+}
+.glitch::after{
+    color: #ff2a3d;
+    left: calc(4px + var(--k,0)*2px);
+    mix-blend-mode: screen;
+    animation: slice2 2.1s steps(1) infinite;
 }
 
-@keyframes anim-cursor-particle {
-    0%{
-        transform: translateY(0);
-        opacity: 0;
-    }
-    50%{
-        opacity: 0.8;
-    }
-    100%{
-        transform: translateY(-30px);
-        opacity: 0;
-    }
+.glitch.burst{ animation: jitter .25s steps(1) infinite }
+.glitch.burst::before{ animation: slice1 .3s steps(1) infinite }
+.glitch.burst::after{ animation: slice2 .26s steps(1) infinite }
+
+@keyframes jitter{
+    0%,100%{transform:none;filter:none}
+    20%{transform:translate(2px,0) skewX(0deg)}
+    22%{transform:translate(-3px,1px) skewX(6deg);filter:brightness(1.4)}
+    24%{transform:none}
+    60%{transform:translate(0,-1px)}
+    62%{transform:translate(4px,0) skewX(-8deg);filter:hue-rotate(40deg)}
+    64%{transform:none;filter:none}
 }
+@keyframes slice1{
+    0%{clip-path:inset(0 0 100% 0)}
+    8%{clip-path:inset(12% 0 70% 0);transform:translateX(-8px)}
+    14%{clip-path:inset(0 0 100% 0)}
+    38%{clip-path:inset(55% 0 20% 0);transform:translateX(10px)}
+    44%{clip-path:inset(0 0 100% 0)}
+    70%{clip-path:inset(80% 0 4% 0);transform:translateX(-12px)}
+    76%{clip-path:inset(30% 0 50% 0);transform:translateX(6px)}
+    82%,100%{clip-path:inset(0 0 100% 0)}
+}
+@keyframes slice2{
+    0%{clip-path:inset(0 0 100% 0)}
+    12%{clip-path:inset(60% 0 15% 0);transform:translateX(9px)}
+    18%{clip-path:inset(0 0 100% 0)}
+    45%{clip-path:inset(20% 0 65% 0);transform:translateX(-10px)}
+    52%{clip-path:inset(0 0 100% 0)}
+    72%{clip-path:inset(40% 0 35% 0);transform:translateX(12px)}
+    79%{clip-path:inset(85% 0 2% 0);transform:translateX(-6px)}
+    85%,100%{clip-path:inset(0 0 100% 0)}
+}
+
 

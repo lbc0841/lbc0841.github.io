@@ -1,4 +1,4 @@
-const canvas = document.getElementById("time-line");
+const canvas = document.getElementById("position-line");
 const ctx = canvas.getContext("2d");
 
 const spacing = 10;
@@ -36,7 +36,7 @@ window.addEventListener("touchmove", (e) => {
     const touchX = e.touches[0].clientX;
     const deltaX = touchX - lastTouchX;
 
-    targetOffset -= deltaX * 2; // 靈敏度可調
+    targetOffset -= deltaX * 2;
 
     lastTouchX = touchX;
 }, { passive: true });
