@@ -37,6 +37,7 @@ import works from "../data/works.json" with { type: "json" };
     <rect width="100%" height="100%" fill="url(#trianglePattern)"></rect>
 </svg>
 
+<!-- scan line -->
 <div class="fixed w-full h-full pointer-events-none z-999 opacity-30"
     style="background: repeating-linear-gradient(0deg, rgba(0,0,0,.5) 0 1px, transparent 1px 3px);"></div>
 
@@ -47,17 +48,18 @@ import works from "../data/works.json" with { type: "json" };
     </div>
 
     <div class="absolute top-[48%] w-full scale-90 -translate-y-[50%]">
-        <h1 class="glitch text-center text-9xl/20 font-orbitron font-black" data-text="ICRACK">
+        <h1 class="glitch text-center text-7xl/20 sm:text-9xl/26 font-orbitron font-black" data-text="ICRACK">
             ICRACK
             
         </h1>
-        <p class="text-zinc-100 mt-4 text-center text-2xl font-orbitron">Welcome to My Website</p>
+        <p class="text-zinc-400 mt-4 text-center text-sm sm:text-2xl font-orbitron tracking-wide sm:tracking-[0.1rem] scale-x-110">
+            Just&emsp;a&emsp;Human&emsp;Trying&emsp;to&emsp;Debug&emsp;Life
+        </p>
     </div>
     
-
-    <div class="h-full w-full">
-        <!-- <div id="logo2d" class="absolute top-[48%] w-full scale-90 -translate-y-[50%]"></div> -->
-    </div>
+    <!-- <div class="h-full w-full">
+        <div id="logo2d" class="absolute top-[48%] w-full scale-90 -translate-y-[50%]"></div>
+    </div> -->
 
     <div class="last-update-container">
         Last Update
@@ -83,85 +85,86 @@ import works from "../data/works.json" with { type: "json" };
         <h3 id="about-title" class="text-lg">About Me</h3>
     </div>
 
-    <div class="absolute w-[26%] top-[26%] left-0 float-in">
-        <!-- <img class="avatar mt-auto" src="https://avatars.githubusercontent.com/lbc0841" alt="avatar"/> -->
-        <div class="motto my-6">梭哈，是種智慧<br />賭狗，應有盡有</div>
-        <h3 class="author-desc">- MBIT：INTP<br />- 愚人節生日<br />- 我裂開了</h3>
+    <div class="block sm:grid grid-cols-[1fr_3fr] gap-4 col">
+        <div class="pt-30 hidden sm:block">
+            <!-- <img class="avatar mt-auto" src="https://avatars.githubusercontent.com/lbc0841" alt="avatar"/> -->
+            <div class="float-in motto my-6">梭哈，是種智慧<br />賭狗，應有盡有</div>
+            <h3 class="float-in author-desc">- MBIT：INTP<br />- 愚人節生日<br />- 我裂開了</h3>
 
-        <div class="w-36 h-36 rounded-[50%] border-2 border-zinc-500 mt-12 ml-4">
-            <h3 class="text-4xl my-2 text-center">
-                <span class="text-zinc-500 text-sm">APCS</span><br>
-                4/3
-            </h3>
+            <div class="w-36 h-36 rounded-[50%] border-2 border-zinc-500 mt-12 ml-4">
+                <h3 class="text-4xl my-2 text-center">
+                    <span class="text-zinc-500 text-sm">APCS</span><br>
+                    4/3
+                </h3>
+            </div>
         </div>
-    </div>
 
-    
+        <div class="pt-32 sm:pt-18">
 
-    <div class="absolute w-[74%] top-20 right-0">
+            <div class="group relative border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
+                <h2 class="text-2xl">&gt; WORKS</h2>
+                {
+                    works.map((w) => (
+                        <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={w.url} rel="noopener noreferrer">
+                            <h3 class="text-lg/tight">{w.title}<br/>
+                                <span class="text-xs text-zinc-500">{w.desc}</span>
+                            </h3>
 
-        <div class="group relative border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
-            <h2 class="text-2xl">&gt; WORKS</h2>
-            {
-                works.map((w) => (
-                    <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={w.url} target="_blank" rel="noopener noreferrer">
-                        <h3 class="text-lg/tight">{w.title}<br/>
-                            <span class="text-xs text-zinc-500">{w.desc}</span>
-                        </h3>
+                            <span class="block text-xs text-zinc-500 absolute top-[50%] right-0">{w.date}</span>
+                        </a>
+                    ))
+                }
+                
+                <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white transition-opacity duration-150"
+                    href="https://lbc0841.github.io/works">
+                    View More
+                </a>          
+            </div>
 
-                        <span class="block text-xs text-zinc-500 absolute top-[50%] right-0">{w.date}</span>
-                    </a>
-                ))
-            }
+            <div class="group relative mt-14 border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
+                <h2 class="text-2xl">&gt; ARTICLES</h2>
+                {
+                    notes.map((n) => (
+                        <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={n.url} target="_blank" rel="noopener noreferrer">
+                            <h3 class="text-lg/tight">{n.title}<br/>
+                                <span class="text-xs text-zinc-500">{n.desc}</span>
+                            </h3>
+
+                            <span class="block text-xs text-zinc-500 absolute top-[50%] right-0">{n.date}</span>
+                        </a>
+                    ))
+                }
+                <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white transition-opacity duration-150"
+                    href="https://lbc0841.github.io/notes">
+                    View More
+                </a> 
+            </div>
             
-            <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white transition-opacity duration-150"
-                href="https://lbc0841.github.io/works">
-                View More
-            </a>          
-        </div>
 
-        <div class="group relative mt-14 border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
-            <h2 class="text-2xl">&gt; NOTES</h2>
-            {
-                notes.map((n) => (
-                    <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={n.url} target="_blank" rel="noopener noreferrer">
-                        <h3 class="text-lg/tight">{n.title}<br/>
-                            <span class="text-xs text-zinc-500">{n.desc}</span>
-                        </h3>
+            <div class="group relative mt-14 border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
+                <h3 class="text-2xl">&gt; PROJECTS</h3>
+                {
+                    projects.map((p) => (
+                        <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={p.url} target="_blank" rel="noopener noreferrer">
+                            <h3 class="text-lg/tight">{p.title}<br/>
+                                <span class="text-xs text-zinc-500">{p.desc}</span>
+                            </h3>
 
-                        <span class="block text-xs text-zinc-500 absolute top-[50%] right-0">{n.date}</span>
-                    </a>
-                ))
-            }
-            <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white transition-opacity duration-150"
-                href="https://lbc0841.github.io/notes">
-                View More
-            </a> 
-        </div>
-        
-
-        <div class="group relative mt-14 border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
-            <h3 class="text-2xl">&gt; PROJECTS</h3>
-            {
-                projects.map((p) => (
-                    <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={p.url} target="_blank" rel="noopener noreferrer">
-                        <h3 class="text-lg/tight">{p.title}<br/>
-                            <span class="text-xs text-zinc-500">{p.desc}</span>
-                        </h3>
-
-                        <span class="block text-xs text-zinc-500 absolute top-[50%] right-0">{p.date}</span>
-                    </a>
-                ))
-            }
-            <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white transition-opacity duration-150"
-                href="https://lbc0841.github.io/projects">
-                View More
-            </a> 
+                            <span class="block text-xs text-zinc-500 absolute top-[50%] right-0">{p.date}</span>
+                        </a>
+                    ))
+                }
+                <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white transition-opacity duration-150"
+                    href="https://lbc0841.github.io/projects">
+                    View More
+                </a> 
+            </div>
         </div>
     </div>
+    
 </section>
 
-<section class="relative mt-24 h-[80%] w-full" data-page-section="live" aria-labelledby="live-title">
+<section class="relative mt-24 h-[90%] w-full" data-page-section="live" aria-labelledby="live-title">
     <div class="page-title">
         03
         <h3 id="live-title" class="text-lg">My Live</h3>
@@ -170,11 +173,11 @@ import works from "../data/works.json" with { type: "json" };
     <div class="live-container">
         {
             live.map((l) => (
-                <div class="live-item float-in">
-                    {/* <div
+                <div class="live-item float-in" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" data-live-name={l.name} data-live-image={l.image} data-live-description={l.description}>
+                    <div
                         class="live-img"
                         style={`background: url("${l.image}"); background-size: cover; background-position: center;`}
-                    /> */}
+                    />
                     <div
                         class="live-img glitch"
                         style={`background: url("${l.image}"); background-size: cover; background-position: center;`}
@@ -184,9 +187,18 @@ import works from "../data/works.json" with { type: "json" };
             ))
         }
     </div>
+
+    <div class="live-hud-backdrop" id="live-hud-backdrop" aria-hidden="true"></div>
+    <aside class="live-hud" id="live-hud" role="dialog" aria-modal="false" aria-labelledby="live-hud-title" aria-hidden="true" inert>
+        <div class="live-hud-header"><span>LIVE // PROFILE</span><button class="live-hud-close" type="button" aria-label="關閉彈窗">×</button></div>
+        <div class="live-hud-image" aria-hidden="true"></div>
+        <p class="live-hud-index">PERSONAL LOG / <span>01</span></p>
+        <h3 id="live-hud-title"></h3>
+        <p class="live-hud-description"></p>
+    </aside>
 </section>
 
-<section class="relative mt-24 h-[80%] w-full" data-page-section="friends" aria-labelledby="friends-title">
+<section class="relative mt-24 h-[90%] w-full" data-page-section="friends" aria-labelledby="friends-title">
     <div class="page-title">
         04
         <h3 id="friends-title" class="text-lg">My Friends</h3>
@@ -207,16 +219,59 @@ import works from "../data/works.json" with { type: "json" };
     </div>
 </section>
 
-<div class="relative mt-16 w-full">
-    <h3 class="absolute bottom-2 left-2 text-sm text-zinc-500">
+<div class="relative mt-16 w-full h-20">
+    <div class="w-full h-px bg-zinc-500 scale-x-105"></div>
+    <h3 class="absolute bottom-8 left-0 text-sm text-zinc-400">
         Powered by Astro
     </h3>
-    <h3 class="absolute bottom-2 right-2 text-sm text-zinc-500">
+    <h3 class="absolute bottom-8 right-0 text-sm text-zinc-400">
         Copyright © 2026 lbc
     </h3>
 </div>
 
 <script>
+    const liveItems = document.querySelectorAll<HTMLElement>(".live-item");
+    const liveHud = document.querySelector<HTMLElement>("#live-hud");
+    const liveHudBackdrop = document.querySelector<HTMLElement>("#live-hud-backdrop");
+    const liveHudTitle = liveHud?.querySelector<HTMLElement>("#live-hud-title");
+    const liveHudDescription = liveHud?.querySelector<HTMLElement>(".live-hud-description");
+    const liveHudImage = liveHud?.querySelector<HTMLElement>(".live-hud-image");
+    const liveHudClose = liveHud?.querySelector<HTMLButtonElement>(".live-hud-close");
+
+    function closeLiveHud() {
+        if (!liveHud) return;
+        liveHud.classList.remove("is-open");
+        liveHudBackdrop?.classList.remove("is-open");
+        liveHud.setAttribute("aria-hidden", "true");
+        liveHud.inert = true;
+        liveItems.forEach((item) => item.setAttribute("aria-expanded", "false"));
+    }
+
+    function openLiveHud(item: HTMLElement) {
+        if (!liveHud || !liveHudTitle || !liveHudDescription || !liveHudImage) return;
+        liveHudTitle.textContent = item.dataset.liveName ?? "Live";
+        liveHudDescription.textContent = item.dataset.liveDescription ?? "A little corner of my everyday life. More notes coming soon.";
+        liveHudImage.style.backgroundImage = `url("${item.dataset.liveImage ?? ""}")`;
+        liveHud.querySelector(".live-hud-index span")!.textContent = String([...liveItems].indexOf(item) + 1).padStart(2, "0");
+        liveHud.inert = false;
+        liveHud.setAttribute("aria-hidden", "false");
+        liveHud.classList.add("is-open");
+        liveHudBackdrop?.classList.add("is-open");
+        liveItems.forEach((entry) => entry.setAttribute("aria-expanded", String(entry === item)));
+    }
+
+    liveItems.forEach((item) => {
+        item.addEventListener("click", () => openLiveHud(item));
+        item.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openLiveHud(item);
+            }
+        });
+    });
+    liveHudClose?.addEventListener("click", closeLiveHud);
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeLiveHud(); });
+
     window.addEventListener("load", () => {
         const logo = document.querySelector<HTMLElement>("#logo2d");
         if (!logo || !window.lottie) return;

@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import "../styles/border.css";
 
+const { title = "ICRACK", description = "程式．生活．學習，Astro × GitHub Pages 搭建的個人部落格", canonical = "https://lbc0841.github.io/" } = Astro.props;
 const themeColor = "#0b171d"; 
 const favicon = "/icrack41-blog/favicon.svg";
 ---
@@ -15,7 +16,7 @@ const favicon = "/icrack41-blog/favicon.svg";
 		<meta name="theme-color" content={themeColor}>
 
 		<!-- favicon -->
-		<link rel="canonical" href="https://lbc0841.github.io/">
+		<link rel="canonical" href={canonical}>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 
@@ -34,8 +35,8 @@ const favicon = "/icrack41-blog/favicon.svg";
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
 
 		<meta name="generator" content={Astro.generator} />
-		<title>ICRACK</title>
-		<meta name="description" content="程式．生活．學習，Astro × GitHub Pages 搭建的個人部落格">
+		<title>{title}</title>
+		<meta name="description" content={description}>
 	</head>
 
 	<body>

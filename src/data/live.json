@@ -1,18 +1,22 @@
 [
     {
         "name": "Game",
-        "image": "/img/game.jpg"
+        "image": "/img/live/game.jpg",
+        "description": "你 AP 了，就一定 AP 了吧！ —— Phigros Tips"
     },
     {
         "name": "Music",
-        "image": "/img/music.jpg"
+        "image": "/img/live/music.jpg",
+        "description": "X X XXX"
     },
     {
         "name": "Anime",
-        "image": "/img/movie.jpg"
+        "image": "/img/live/anime.jpg",
+        "description": "喜歡的動畫與電影，好看愛看一直看"
     },
     {
-        "name": "Travel",
-        "image": "/img/travel.jpg"
+        "name": "Food",
+        "image": "/img/live/food.jpg",
+        "description": "啊真香，嘶↗嘶嘶呲(暴風吸入)呲咻↗↘～～ "
     }
 ]

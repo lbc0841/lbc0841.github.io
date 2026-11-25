@@ -190,57 +190,6 @@ button { color: inherit; }
     background-size: 60px 60px;
 }
 
-@keyframes anim_bg {
-    0%, 100% {
-        background-position:
-            calc(0vw - 70vmax) calc(20vh - 70vmax),
-            calc(70vw - 60vmax) calc(10vh - 60vmax),
-            calc(50vw - 55vmax) calc(60vh - 55vmax);
-    }
-    20%{
-        background-position:
-            calc(30vw - 70vmax) calc(40vh - 70vmax),
-            calc(90vw - 60vmax) calc(0vh - 60vmax),
-            calc(60vw - 55vmax) calc(80vh - 55vmax);
-    }
-    40%{
-        background-position:
-            calc(10vw - 70vmax) calc(60vh - 70vmax),
-            calc(80vw - 60vmax) calc(30vh - 60vmax),
-            calc(10vw - 55vmax) calc(40vh - 55vmax);
-    }
-    60%{
-        background-position:
-            calc(40vw - 70vmax) calc(80vh - 70vmax),
-            calc(50vw - 60vmax) calc(0vh - 60vmax),
-            calc(80vw - 55vmax) calc(20vh - 55vmax);
-    }
-    70%{
-        background-position:
-            calc(75vw - 70vmax) calc(90vh - 70vmax),
-            calc(30vw - 60vmax) calc(50vh - 60vmax),
-            calc(100vw - 55vmax) calc(50vh - 55vmax);
-    } 
-}
-
-/* .scroll-hint {
-    position: absolute;
-    bottom: 26%;
-    left: 50%;
-    transform: translateX(-50%);
-
-    user-select: none;
-
-    font-size: 22px;
-    color: rgba(200, 200, 200, 0.5);
-
-    transition: transform 0.2s;
-    z-index: 3;
-}
-
-.scroll-hint:hover {
-    transform: translateX(-50%) scaleX(1.3);
-} */
 
 /* ------ scrollbar ------ */
 ::-webkit-scrollbar {

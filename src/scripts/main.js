@@ -257,18 +257,20 @@ function initHomePage(){
     const homePageBorder = createElement("div", ["page-border"], "");
 
     // Logo
-    const logo = createElement("div", ["logo"], "");
+    const logo = createElement("div", ["glitch", "text-center", "text-8xl/20", "font-orbitron", "font-black", "absolute", "top-[42%]", "w-full"], "");
+    logo.textContent = "ICRACK";
+    logo.dataText = "ICRACK";
     homePage.appendChild(logo);
 
-    window.addEventListener('load', function () {
-		lottie.loadAnimation({
-			container: logo,
-			renderer: 'svg',
-			loop: false,
-			autoplay: true,
-			path: '/lottie/logo.json'
-		});
-	});
+    // window.addEventListener('load', function () {
+	// 	lottie.loadAnimation({
+	// 		container: logo,
+	// 		renderer: 'svg',
+	// 		loop: false,
+	// 		autoplay: true,
+	// 		path: '/lottie/logo.json'
+	// 	});
+	// });
 
     // Page Number
     const homePageNumber = createElement("div", ["page-title"], "0"+pageNum);
