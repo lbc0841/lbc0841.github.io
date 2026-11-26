@@ -1,5 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import Background from '../../components/background.astro';
+
 import artworkYears from "../../data/artworks.json" with { type: "json" };
 
 const artworks = artworkYears.flatMap((year) =>
@@ -7,12 +9,14 @@ const artworks = artworkYears.flatMap((year) =>
 );
 ---
 
-<Layout title="畫集 / ICRACK" description="色鉛筆、素描、手繪與塗鴉作品收藏。" canonical="https://lbc0841.github.io/works/artworks">
-    <main class="artworks-page relative h-screen min-h-screen overflow-x-hidden overflow-y-auto bg-[#05090b] bg-[radial-gradient(ellipse_at_50%_0%,#10232a_0%,#080e11_40rem,#05090b_78%)] px-6 text-[#f1f1f1] [&.viewer-open]:overflow-hidden">
+<Layout title="畫集 / ICRACK" description="色鉛筆、素描、手繪與塗鴉作品" canonical="https://lbc0841.github.io/works/artworks">
+    <Background />
+
+    <main class="artworks-page relative h-screen min-h-screen overflow-x-hidden overflow-y-auto px-6 text-[#f1f1f1] [&.viewer-open]:overflow-hidden">
         <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(162,244,253,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(162,244,253,0.12)_1px,transparent_1px)] bg-size-[48px_48px] opacity-[0.13] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" aria-hidden="true"></div>
-        <header class="relative z-10 flex h-[4.5rem] items-center justify-between border-b border-white/20">
+        <header class="relative z-10 flex h-18 items-center justify-between border-b border-white/20">
             <a class="text-[0.72rem] tracking-[0.09em] text-[#a5b4b8] no-underline transition-colors hover:text-white" href="/" aria-label="返回首頁"><span class="mr-2 text-white" aria-hidden="true">←</span> BACK TO HOME</a>
-            <span class="flex items-center gap-[0.55rem] text-[0.72rem] tracking-[0.09em] text-[#a5b4b8]"><i class="size-1.5 rounded-full bg-[#74f5b2] shadow-[0_0_9px_#74f5b2]"></i> MY WORKS</span>
+            <span class="flex items-center gap-[0.55rem] text-[0.72rem] tracking-[0.09em] text-[#a5b4b8]">MY WORKS</span>
         </header>
 
         <section class="relative mx-auto my-[clamp(4rem,10vh,8rem)] mb-20 max-w-[1180px]" aria-labelledby="artworks-title">
@@ -23,12 +27,15 @@ const artworks = artworkYears.flatMap((year) =>
             {artworkYears.map((group, groupIndex) => (
                 <section class="mb-[clamp(4rem,9vw,7.5rem)] max-sm:mb-16" aria-labelledby={`year-${group.time}`}>
                     <div class="mb-5 flex items-baseline justify-between border-b border-white/30 pb-3">
-                        <h2 id={`year-${group.time}`} class="font-orbitron m-0 text-[clamp(1.25rem,3vw,1.8rem)] tracking-[0.03em] text-[#effafa]"><span class="mr-2 font-mono text-[0.65rem] tracking-[0.12em] text-[#738a90]">ARCHIVE</span> {group.time}</h2>
+                        <h2 id={`year-${group.time}`} class="font-orbitron m-0 text-[clamp(1.25rem,3vw,1.8rem)] tracking-[0.03em] text-[#effafa]">
+                            <span class="mr-2 font-mono text-[0.65rem] tracking-[0.12em] text-zinc-500">ARCHIVE</span>
+                            {group.time}
+                        </h2>
                         <span class="text-[0.68rem] tracking-[0.12em] text-white">{String(group.artworks.length).padStart(2, "0")} WORKS</span>
                     </div>
                     <div class="grid grid-cols-2 gap-[clamp(1rem,3vw,2.4rem)] max-sm:grid-cols-1 max-sm:gap-4">
                         {group.artworks.map((artwork, artworkIndex) => {
-                            const index = artworks.findIndex((item) => item.url === artwork.url);
+                            const index = artworkYears.slice(0, groupIndex).reduce((count, previousGroup) => count + previousGroup.artworks.length, 0) + artworkIndex;
                             return (
                                 <button
                                     class="artwork-card group min-w-0 cursor-zoom-in border-0 bg-transparent p-0 text-left text-inherit focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-white"
@@ -41,27 +48,37 @@ const artworks = artworkYears.flatMap((year) =>
                                         <span class="pointer-events-none absolute inset-0 z-10 opacity-[0.12] [background:repeating-linear-gradient(0deg,transparent_0_3px,rgba(0,0,0,0.55)_4px)]" aria-hidden="true"></span>
                                         <span class="absolute right-3 bottom-3 z-20 grid size-8 translate-y-1 place-items-center border border-white/60 bg-black/40 text-white opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100" aria-hidden="true">＋</span>
                                     </span>
-                                    <span class="flex justify-between gap-3 px-px py-3 text-[0.76rem] text-[#c7c7c7]">
-                                        <span><b class="font-normal text-white">{String(artworkIndex + 1).padStart(2, "0")}</b> / {artwork.title}</span>
-                                        <span class="text-[#898989]">{group.time}</span>
+                                    <span class="flex items-start justify-between gap-3 px-px py-3 text-[0.76rem] text-[#c7c7c7]">
+                                        <b class="font-normal text-white">{String(artworkIndex + 1).padStart(2, "0")} / {artwork.title}</b>
                                     </span>
                                 </button>
                             );
                         })}
                     </div>
-                    {groupIndex < artworkYears.length - 1 && <div class="mt-16 text-center text-[0.65rem] tracking-[0.18em] text-[#4d656b]" aria-hidden="true">— END OF {group.time} LOG —</div>}
                 </section>
             ))}
         </div>
 
-        <footer class="relative z-10 mt-8 flex min-h-[4.5rem] items-center justify-between border-t border-white/20 text-[0.65rem] tracking-[0.09em] text-[#a5b4b8]"><span>ICRACK</span><span>MY WORKS</span></footer>
+        <footer class="relative z-10 mt-8 flex min-h-18 items-center justify-between border-t border-white/20 text-[0.65rem] tracking-[0.09em] text-zinc-500">
+            <span>ICRACK</span><span>ARTWORKS</span>
+        </footer>
 
-        <div class="invisible fixed inset-0 z-[100] grid place-items-center p-5 opacity-0 transition-[opacity,visibility] duration-200" id="artwork-viewer" aria-hidden="true" inert>
+        <div id="artwork-viewer" class="invisible fixed inset-0 z-100 grid place-items-center p-5 opacity-0 transition-[opacity,visibility] duration-200 overflow-hidden" aria-hidden="true" inert>
             <button class="viewer-backdrop absolute inset-0 cursor-pointer border-0 bg-[rgba(1,5,7,0.88)] backdrop-blur-[9px] backdrop-saturate-50" type="button" aria-label="關閉作品檢視"></button>
-            <div class="relative max-h-[94vh] w-full max-w-[920px] translate-y-3 scale-[0.99] border border-white/45 bg-[linear-gradient(145deg,#101b1f,#05090b_70%)] p-[clamp(0.8rem,2.5vw,1.5rem)] shadow-[0_20px_90px_#000,inset_0_0_28px_rgba(162,244,253,0.04)] transition-transform duration-200" role="dialog" aria-modal="true" aria-label="作品放大檢視">
-                <div class="flex items-center justify-between gap-4 pb-3 text-[0.68rem] tracking-[0.1em] text-white"><span>IMAGE PREVIEW <b class="text-[#7d7d7d]">//</b> <span class="viewer-number">01 / 06</span></span><button class="viewer-close cursor-pointer border-0 bg-transparent text-[1.7rem] text-white transition-colors hover:text-[#a2f4fd]" type="button" aria-label="關閉">×</button></div>
-                <div class="grid max-h-[70vh] min-h-40 place-items-center overflow-hidden border border-white/20 bg-[#030506]"><img class="viewer-image block max-h-[70vh] max-w-full object-contain" alt="" /></div>
-                <div class="flex items-center justify-between gap-4 py-3 text-[0.68rem] tracking-[0.1em] text-white"><span class="viewer-title"></span><span class="viewer-year text-white"></span></div>
+            <div class="relative max-h-[94vh] w-full max-w-200 translate-y-3 scale-[0.99] border border-white/45 bg-[linear-gradient(145deg,#101010,#050505_70%)] p-[clamp(0.8rem,2.5vw,1.5rem)] transition-transform duration-200 overflow-x-hidden overflow-y-scroll" role="dialog" aria-modal="true" aria-label="作品放大檢視">
+                <div class="flex items-center justify-between gap-4 pb-3 text-[0.68rem] tracking-[0.1em] text-white"><span>IMAGE PREVIEW <b class="text-[#7d7d7d]"> - </b> <span class="viewer-number">01 / 06</span></span><button class="viewer-close cursor-pointer border-0 bg-transparent text-[1.7rem] text-white transition-colors hover:text-[#a2f4fd]" type="button" aria-label="關閉">×</button></div>
+                <div id="viewer-image-container" class="grid max-h-[70vh] min-h-40 place-items-center overflow-hidden border border-white/20 bg-white/40"><img class="viewer-image block max-h-[70vh] max-w-full object-contain" alt="" /></div>
+                <div class="flex items-start justify-between gap-4 py-3 text-[0.68rem] tracking-[0.1em] text-white">
+                    <div>
+                        <span class="viewer-hours mb-2 block text-xs tracking-wide text-white"></span>
+                        <span class="viewer-title text-lg"></span>
+                        <p class="viewer-desc mt-2 max-w-2xl text-sm leading-relaxed tracking-normal text-zinc-600 whitespace-pre-wrap"></p>
+                    </div>
+                    <div class="shrink-0 text-right">
+                        <span class="viewer-year block text-white"></span>
+                        <!-- <span class="viewer-hours mt-2 block text-xs tracking-wide text-zinc-400"></span> -->
+                    </div>
+                </div>
                 <div class="flex items-center justify-between gap-4 border-t border-white/20 pt-3 text-[0.6rem] tracking-[0.1em] text-[#787878]"><button class="viewer-prev cursor-pointer border-0 bg-transparent px-0 py-1 text-inherit hover:text-white" type="button" aria-label="上一張">← PREV</button><span class="max-sm:hidden">ESC TO CLOSE</span><button class="viewer-next cursor-pointer border-0 bg-transparent px-0 py-1 text-inherit hover:text-white" type="button" aria-label="下一張">NEXT →</button></div>
             </div>
         </div>
@@ -69,23 +86,27 @@ const artworks = artworkYears.flatMap((year) =>
 </Layout>
 
 <script>
-    const artworkData = JSON.parse(document.querySelector<HTMLScriptElement>("#artwork-data")?.textContent ?? "[]") as { title: string; url: string; year: string }[];
+    const artworkData = JSON.parse(document.querySelector<HTMLScriptElement>("#artwork-data")?.textContent ?? "[]") as { title: string; desc: string; hours_spent: number; url: string; year: string }[];
     const viewer = document.querySelector<HTMLElement>("#artwork-viewer");
     const page = document.querySelector<HTMLElement>(".artworks-page");
     const viewerImage = viewer?.querySelector<HTMLImageElement>(".viewer-image");
     const viewerTitle = viewer?.querySelector<HTMLElement>(".viewer-title");
+    const viewerDesc = viewer?.querySelector<HTMLElement>(".viewer-desc");
     const viewerYear = viewer?.querySelector<HTMLElement>(".viewer-year");
+    const viewerHours = viewer?.querySelector<HTMLElement>(".viewer-hours");
     const viewerNumber = viewer?.querySelector<HTMLElement>(".viewer-number");
     let activeIndex = 0;
     let lastTrigger: HTMLElement | null = null;
 
     function showArtwork(index: number) {
-        if (!viewer || !viewerImage || !viewerTitle || !viewerYear || !viewerNumber) return;
+        if (!viewer || !viewerImage || !viewerTitle || !viewerDesc || !viewerYear || !viewerHours || !viewerNumber) return;
         activeIndex = (index + artworkData.length) % artworkData.length;
         const artwork = artworkData[activeIndex];
         viewerImage.src = artwork.url;
         viewerImage.alt = `${artwork.year} 年的色鉛筆作品：${artwork.title}`;
         viewerTitle.textContent = artwork.title;
+        viewerDesc.textContent = artwork.desc?.trim() ?? "";
+        viewerHours.textContent = `${artwork.hours_spent} Hr+`;
         viewerYear.textContent = artwork.year;
         viewerNumber.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(artworkData.length).padStart(2, "0")}`;
     }

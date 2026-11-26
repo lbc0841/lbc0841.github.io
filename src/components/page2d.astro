@@ -1,47 +1,20 @@
 ---
 import live from "../data/live.json" with { type: "json" };
 import friends from "../data/friends.json" with { type: "json" };
-import notes from "../data/notes.json" with { type: "json" };
+import articles from "../data/articles.json" with { type: "json" };
 import projects from "../data/projects.json" with { type: "json" };
 import works from "../data/works.json" with { type: "json" };
 
+import Background from '../components/background.astro';
 ---
 
-<svg
-    class="fixed w-full h-full pointer-events-none z-[-1] opacity-10 text-white glitch"
-    width="100%"
-    height="100%"
-    xmlns="http://www.w3.org/2000/svg"
->
-    <defs>
-        <pattern
-            id="trianglePattern"
-            width="80"
-            height="69.28"
-            patternUnits="userSpaceOnUse">
-            
-            <path
-                d="M0 0 L40 69.28 L80 0 Z"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1"></path>
-
-            <path
-                d="M0 69.28 L40 0 L80 69.28 Z"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1"></path>
-        </pattern>
-    </defs>
-
-    <rect width="100%" height="100%" fill="url(#trianglePattern)"></rect>
-</svg>
+<Background />
 
 <!-- scan line -->
 <div class="fixed w-full h-full pointer-events-none z-999 opacity-30"
     style="background: repeating-linear-gradient(0deg, rgba(0,0,0,.5) 0 1px, transparent 1px 3px);"></div>
 
-<section class="relative mt-14 h-[80%] w-full" data-page-section="home" aria-labelledby="home-title">
+<section class="relative mt-14 h-[80vh] w-full" data-page-section="home" aria-labelledby="home-title">
     <div class="page-title">
         01
         <h3 id="home-title" class="text-lg">Home Page</h3>
@@ -79,13 +52,13 @@ import works from "../data/works.json" with { type: "json" };
      </div>
 </section>
 
-<section class="relative mt-24 h-[90%] w-full" data-page-section="about" aria-labelledby="about-title">
+<section class="relative mt-24 h-[90vh] w-full overflow-hidden" data-page-section="about" aria-labelledby="about-title">
     <div class="page-title">
         02
         <h3 id="about-title" class="text-lg">About Me</h3>
     </div>
 
-    <div class="block sm:grid grid-cols-[1fr_3fr] gap-4 col">
+    <div class="block sm:grid grid-cols-[1fr_3fr] gap-8 col">
         <div class="pt-30 hidden sm:block">
             <!-- <img class="avatar mt-auto" src="https://avatars.githubusercontent.com/lbc0841" alt="avatar"/> -->
             <div class="float-in motto my-6">梭哈，是種智慧<br />賭狗，應有盡有</div>
@@ -99,15 +72,34 @@ import works from "../data/works.json" with { type: "json" };
             </div>
         </div>
 
-        <div class="pt-32 sm:pt-18">
+        <div class="pt-38 sm:pt-18">
 
             <div class="group relative border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
-                <h2 class="text-2xl">&gt; WORKS</h2>
+                <h2 class="text-xl">&gt; ARTICLES</h2>
+                {
+                    articles.map((a) => (
+                        <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={a.url} target="_blank" rel="noopener noreferrer">
+                            <h3 class="text-sm/tight">{a.title}<br/>
+                                <span class="text-2xs text-zinc-500">{a.desc}</span>
+                            </h3>
+
+                            <span class="block text-xs text-zinc-500 absolute top-[50%] right-0">{a.date}</span>
+                        </a>
+                    ))
+                }
+                <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white transition-opacity duration-150"
+                    href="https://lbc0841.github.io/notes">
+                    View More
+                </a> 
+            </div>
+
+            <div class="group relative mt-12 border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
+                <h2 class="text-xl">&gt; WORKS</h2>
                 {
                     works.map((w) => (
                         <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={w.url} rel="noopener noreferrer">
-                            <h3 class="text-lg/tight">{w.title}<br/>
-                                <span class="text-xs text-zinc-500">{w.desc}</span>
+                            <h3 class="text-sm/tight">{w.title}<br/>
+                                <span class="text-2xs text-zinc-500">{w.desc}</span>
                             </h3>
 
                             <span class="block text-xs text-zinc-500 absolute top-[50%] right-0">{w.date}</span>
@@ -118,36 +110,17 @@ import works from "../data/works.json" with { type: "json" };
                 <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white transition-opacity duration-150"
                     href="https://lbc0841.github.io/works">
                     View More
-                </a>          
-            </div>
-
-            <div class="group relative mt-14 border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
-                <h2 class="text-2xl">&gt; ARTICLES</h2>
-                {
-                    notes.map((n) => (
-                        <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={n.url} target="_blank" rel="noopener noreferrer">
-                            <h3 class="text-lg/tight">{n.title}<br/>
-                                <span class="text-xs text-zinc-500">{n.desc}</span>
-                            </h3>
-
-                            <span class="block text-xs text-zinc-500 absolute top-[50%] right-0">{n.date}</span>
-                        </a>
-                    ))
-                }
-                <a class="absolute opacity-0 group-hover:opacity-100 top-2 right-0 text-sm text-zinc-500 hover:text-white transition-opacity duration-150"
-                    href="https://lbc0841.github.io/notes">
-                    View More
-                </a> 
+                </a>
             </div>
             
 
-            <div class="group relative mt-14 border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
-                <h3 class="text-2xl">&gt; PROJECTS</h3>
+            <div class="group relative mt-12 border-l border-zinc-600 pl-6 hover:border-l-4 hover:border-white transition-all duration-150 float-in">
+                <h3 class="text-xl">&gt; PROJECTS</h3>
                 {
                     projects.map((p) => (
                         <a class="relative block ml-2 my-2 p-2 opacity-50 hover:opacity-100 transition-opacity duration-100" href={p.url} target="_blank" rel="noopener noreferrer">
-                            <h3 class="text-lg/tight">{p.title}<br/>
-                                <span class="text-xs text-zinc-500">{p.desc}</span>
+                            <h3 class="text-sm/tight">{p.title}<br/>
+                                <span class="text-2xs text-zinc-500">{p.desc}</span>
                             </h3>
 
                             <span class="block text-xs text-zinc-500 absolute top-[50%] right-0">{p.date}</span>
@@ -164,16 +137,23 @@ import works from "../data/works.json" with { type: "json" };
     
 </section>
 
-<section class="relative mt-24 h-[90%] w-full" data-page-section="live" aria-labelledby="live-title">
+<section class="relative mt-24 h-[90vh] w-full overflow-hidden" data-page-section="live" aria-labelledby="live-title">
     <div class="page-title">
         03
         <h3 id="live-title" class="text-lg">My Live</h3>
     </div>
 
-    <div class="live-container">
+    <div class="live-container sm:flex-row flex-col transform-none sm:skew-x-[-15deg]">
         {
-            live.map((l) => (
-                <div class="live-item float-in" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" data-live-name={l.name} data-live-image={l.image} data-live-description={l.description}>
+            live.map((l, idx) => (
+                <div class="live-item float-in"
+                    role="button" tabindex="0"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                    data-live-name={l.name}
+                    data-live-image={l.image}
+                    data-live-description={l.description}>
+
                     <div
                         class="live-img"
                         style={`background: url("${l.image}"); background-size: cover; background-position: center;`}
@@ -182,7 +162,7 @@ import works from "../data/works.json" with { type: "json" };
                         class="live-img glitch"
                         style={`background: url("${l.image}"); background-size: cover; background-position: center;`}
                     />
-                    <div class="live-content">{l.name}</div>
+                    <div class="live-content -rotate-z-90 sm:rotate-z-180">{l.name}</div>
                 </div>
             ))
         }
@@ -190,15 +170,17 @@ import works from "../data/works.json" with { type: "json" };
 
     <div class="live-hud-backdrop" id="live-hud-backdrop" aria-hidden="true"></div>
     <aside class="live-hud" id="live-hud" role="dialog" aria-modal="false" aria-labelledby="live-hud-title" aria-hidden="true" inert>
-        <div class="live-hud-header"><span>LIVE // PROFILE</span><button class="live-hud-close" type="button" aria-label="關閉彈窗">×</button></div>
+        <div class="live-hud-header">
+            <h3 id="live-hud-title"></h3>
+            <button class="live-hud-close" type="button" aria-label="關閉彈窗">×</button>
+        </div>
         <div class="live-hud-image" aria-hidden="true"></div>
-        <p class="live-hud-index">PERSONAL LOG / <span>01</span></p>
         <h3 id="live-hud-title"></h3>
-        <p class="live-hud-description"></p>
+        <p class="live-hud-description text-zinc-400 text-sm mt-6"></p>
     </aside>
 </section>
 
-<section class="relative mt-24 h-[90%] w-full" data-page-section="friends" aria-labelledby="friends-title">
+<section class="relative mt-24 h-[90vh] w-full overflow-hidden" data-page-section="friends" aria-labelledby="friends-title">
     <div class="page-title">
         04
         <h3 id="friends-title" class="text-lg">My Friends</h3>
@@ -252,7 +234,7 @@ import works from "../data/works.json" with { type: "json" };
         liveHudTitle.textContent = item.dataset.liveName ?? "Live";
         liveHudDescription.textContent = item.dataset.liveDescription ?? "A little corner of my everyday life. More notes coming soon.";
         liveHudImage.style.backgroundImage = `url("${item.dataset.liveImage ?? ""}")`;
-        liveHud.querySelector(".live-hud-index span")!.textContent = String([...liveItems].indexOf(item) + 1).padStart(2, "0");
+        // liveHud.querySelector(".live-hud-index span")!.textContent = String([...liveItems].indexOf(item) + 1).padStart(2, "0");
         liveHud.inert = false;
         liveHud.setAttribute("aria-hidden", "false");
         liveHud.classList.add("is-open");

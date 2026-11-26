@@ -2,17 +2,58 @@
     {
         "time": "2021",
         "artworks": [
-            { "title": "色鉛筆塗鴉", "url": "/img/artworks/colored_pencils_building1.jpg"  },
-            { "title": "色鉛筆塗鴉", "url": "/img/artworks/colored_pencils_building2.jpg"  }
+            {
+                "title": "色鉛筆建築塗鴉",
+                "desc": "路邊的拉麵店",
+                "hours_spent": 5,
+                "url": "/img/artworks/colored_pencils_building1.jpg"
+            },
+            {
+                "title": "色鉛筆建築塗鴉",
+                "desc": "",
+                "hours_spent": 6,
+                "url": "/img/artworks/colored_pencils_building2.jpg"
+            }
         ]
     },
     {
         "time": "2022",
         "artworks": [
-            { "title": "色鉛筆塗鴉", "url": "/img/artworks/colored_pencils_scenery1.jpg"  },
-            { "title": "色鉛筆塗鴉", "url": "/img/artworks/colored_pencils_scenery2.jpg"  },
-            { "title": "色鉛筆塗鴉", "url": "/img/artworks/colored_pencils_scenery3.jpg"  },
-            { "title": "色鉛筆塗鴉", "url": "/img/artworks/colored_pencils_scenery4.jpg"  }
+            {
+                "title": "色鉛筆風景塗鴉",
+                "desc": "黃昏\n(由於色鉛筆顏色比較淡，圖片提高過飽和度與對比度，僅供參考)",
+                "hours_spent": 12,
+                "url": "/img/artworks/colored_pencils_scenery1.jpg" 
+            },
+            { 
+                "title": "色鉛筆雪景塗鴉",
+                "desc": "色鉛筆顏色很淺，又是雪景，這張其實拿遠看糊成一片，只不過後制過所以看起來比較好\n(由於色鉛筆顏色比較淡，圖片提高過飽和度與對比度，僅供參考)",
+                "hours_spent": 12,
+                "url": "/img/artworks/colored_pencils_scenery2.jpg"  
+            },
+            { 
+                "title": "色鉛筆風景塗鴉",
+                "desc": "感覺這張光影畫得不錯，我也不知道我怎麼畫出來的\n(由於色鉛筆顏色比較淡，圖片提高過飽和度與對比度，僅供參考)",
+                "hours_spent": 14,
+                "url": "/img/artworks/colored_pencils_scenery3.jpg"  
+            },
+            { 
+                "title": "色鉛筆 + 簽字筆",
+                "desc": "嘗試下奇妙的風格，近景描邊不上色，遠景上色不描邊，神奇\n(由於色鉛筆顏色比較淡，圖片提高過飽和度與對比度，僅供參考)",
+                "hours_spent": 10,
+                "url": "/img/artworks/colored_pencils_scenery4.jpg"  
+            }
+        ]
+    },
+    {
+        "time": "2026",
+        "artworks": [
+            {
+                "title": "川子跳舞",
+                "desc": "通識課作業，臉型跑掉了完全不像，但我不想改了，想到教授一個業界大佬得看我畫的屎就繃不住\n我在通識課上得到了 76 分的好成績，你也快來試試吧！",
+                "hours_spent": 1.5,
+                "url": "/img/artworks/trump_dancing.jpg"
+            }
         ]
     }
 ]
