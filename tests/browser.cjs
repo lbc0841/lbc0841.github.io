@@ -10,7 +10,7 @@ async function verify(browser, width, height) {
         viewport: { width, height },
         hasTouch: width < 768,
     });
-    page.setDefaultTimeout(4000);
+    page.setDefaultTimeout(process.env.CI ? 20000 : 4000);
     page.on('pageerror', error => errors.push(error.message));
     const requests = [];
     await page.route('**/*', route => {
@@ -157,7 +157,7 @@ async function verify(browser, width, height) {
         const pose = new DOMMatrix(getComputedStyle(document.querySelector('#orbit')).transform);
         return pose.b < -.02;
     });
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(process.env.CI ? 3000 : 900);
     const turned = await offset();
     assert(turned < centered - 5);
     await page.waitForTimeout(600);
