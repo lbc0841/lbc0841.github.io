@@ -1,3 +1,5 @@
+import { transitionView } from './viewTransition';
+
 const toggle = document.querySelector<HTMLButtonElement>('#switch-view')!;
 const container = document.getElementById('scene')!;
 const orbit = document.getElementById('orbit')!;
@@ -94,22 +96,42 @@ function fallback() {
     viewStatus.textContent = '無法啟用 3D，已切回 2D。';
 }
 
+async function prepareScene() {
+    if (scene) return;
+    viewStatus.textContent = 'Loading 3D…';
+    const { createTerrain } = await import('./terrain.js');
+    scene = await createTerrain(container, fallback);
+    viewStatus.textContent = '';
+}
+
+async function returnHome() {
+    if (!scene) return;
+    drag = undefined;
+    if (reading) readSection(false);
+    container.inert = true;
+    const count = sections.length;
+    // Pick the nearest Home from the live camera angle, even during a turn.
+    select(Math.round(scene.position / count) * count);
+    sections[0].scrollTop = 0;
+    await scene.settle();
+}
+
 async function switchView(restore = false) {
     if (toggle.disabled) return;
     viewStatus.textContent = '';
-    if (active) return setMode(false);
     toggle.disabled = true;
-    viewStatus.textContent = 'Loading 3D…';
     try {
-        if (!scene) {
-            const { createTerrain } = await import('./terrain.js');
-            scene = await createTerrain(container, fallback);
+        if (restore) {
+            await prepareScene();
+            setMode(true, true);
+        } else {
+            const to3D = !active;
+            await transitionView(to3D, to3D ? prepareScene : returnHome, () => setMode(to3D));
         }
-        viewStatus.textContent = '';
-        setMode(true, restore);
     } catch {
         fallback();
     } finally {
+        container.inert = reading;
         toggle.disabled = false;
     }
 }
@@ -172,7 +194,7 @@ window.addEventListener('pointerup', release);
 window.addEventListener('pointercancel', release);
 
 document.addEventListener('keydown', event => {
-    if (!active || event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]')) return;
+    if (!active || toggle.disabled || event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]')) return;
     if (reading) {
         if (event.key === 'Escape') readSection(false);
         return;
@@ -186,7 +208,7 @@ document.addEventListener('keydown', event => {
 });
 
 window.addEventListener('hashchange', () => {
-    if (!active) return;
+    if (!active || toggle.disabled) return;
     const index = sections.findIndex(section => '#' + section.id === location.hash);
     if (index < 0) return;
     if (reading) readSection(false);

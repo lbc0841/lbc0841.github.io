@@ -21,23 +21,15 @@ async function verify(browser, width, height) {
         return route.fulfill({ path: path.join('dist', file) });
     });
 
-    const started = Date.now();
     await page.goto(base);
-    const boot = page.locator('#boot');
-    await boot.waitFor();
-    if (width === 390) await boot.getByRole('button').click();
-    if (width === 320) await page.keyboard.press('Escape');
-    await boot.waitFor({ state: 'hidden', timeout: 6500 });
-    if (width >= 768) {
-        assert(Date.now() - started >= 5000);
-        assert.equal(await boot.locator('#progress').textContent(), '100%');
-    }
     assert(!requests.some(request => request.includes('/terrain.')));
     await page.waitForFunction(() =>
         document.querySelector('#home h1').getAnimations().some(animation =>
             animation.effect.getKeyframes().some(frame => frame.clipPath)
         )
     );
+    await page.locator('#loader.is-complete').waitFor({ timeout: 6500 });
+    assert.equal(await page.locator('#percent').textContent(), '100');
     if (width >= 768) {
         const action = page.locator('#home a[href="/works/"]');
         await action.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)));
@@ -67,15 +59,43 @@ async function verify(browser, width, height) {
     await music.click();
     assert(await page.locator('#life-1').isVisible());
     await page.keyboard.press('Escape');
+    const recordTransition = () => page.evaluate(() => {
+        const from3D = document.body.dataset.view === '3d';
+        const flash = document.querySelector('#view-flash');
+        window.transitionSteps = [];
+        const observer = new MutationObserver(() => {
+            const phase = document.documentElement.dataset.viewTransition;
+            if (phase === 'shrink' && (document.body.dataset.view === '3d') === from3D) {
+                const transform = document.body.getAnimations()[0].effect.getKeyframes().at(-1).transform;
+                window.transitionSteps.push([scrollY, transform]);
+                if (from3D) {
+                    const home = document.querySelector('.orbit-card[aria-current] #home');
+                    const rect = home?.getBoundingClientRect();
+                    window.transitionSteps.push([!!home, Math.abs((rect.left + rect.right - innerWidth) / 2) < 1]);
+                }
+            } else if (phase === 'shrink') {
+                const rect = flash.getBoundingClientRect();
+                window.transitionSteps.push([getComputedStyle(flash).opacity, rect.width >= innerWidth && rect.height >= innerHeight]);
+                observer.disconnect();
+            }
+        });
+        observer.observe(document.documentElement, { attributeFilter: ['data-view-transition'] });
+        observer.observe(document.body, { attributeFilter: ['data-view'] });
+    });
+    await recordTransition();
     await page.locator('#switch-view').click();
     await page.locator('#switch-view[aria-checked="true"]').waitFor();
+    await page.locator('#view-flash').waitFor({ state: 'hidden' });
+    assert.deepEqual(await page.evaluate(() => window.transitionSteps), [[0, 'translateY(-20px)'], ['1', true]]);
+    assert(await page.locator('.orbit-card[aria-current] #home').isVisible());
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).transform), 'none');
     assert.equal(await page.locator('#scene canvas').count(), 1);
     assert(requests.includes('/threejs/model/terrain.obj'));
     if (width >= 768) {
         await page.mouse.move(width * .9, height * .1);
         await page.waitForFunction(() => {
             const pose = new DOMMatrix(getComputedStyle(document.querySelector('#orbit')).transform);
-            return pose.b < -.015 && pose.f > 10;
+            return pose.b > .001 && pose.f < -10;
         });
         await page.mouse.move(width / 2, height / 2);
         await page.waitForFunction(() => new DOMMatrix(getComputedStyle(document.querySelector('#orbit')).transform).isIdentity);
@@ -99,7 +119,7 @@ async function verify(browser, width, height) {
     await page.keyboard.press('Escape');
     await page.locator('#exit-section').waitFor({ state: 'hidden' });
     await page.locator('#timeline a[href="#friends"]').click();
-    await page.locator('[data-step="1"]').click();
+    await page.keyboard.press('ArrowRight');
     assert.equal(await selected.getAttribute('data-index'), '0');
     if (process.env.VISUAL_CHECK) {
         await page.waitForTimeout(1250);
@@ -135,7 +155,7 @@ async function verify(browser, width, height) {
     await page.mouse.wheel(0, 120);
     await page.waitForFunction(() => {
         const pose = new DOMMatrix(getComputedStyle(document.querySelector('#orbit')).transform);
-        return pose.b > .02;
+        return pose.b < -.02;
     });
     await page.waitForTimeout(900);
     const turned = await offset();
@@ -146,7 +166,17 @@ async function verify(browser, width, height) {
     await page.mouse.wheel(0, 180);
     await page.waitForURL(base + '/#life');
     await page.locator('#timeline a[href="#about"]').click();
+    if (width === 390) {
+        await selected.locator('.expand-page').tap();
+        await page.locator('body[data-reading] #about').waitFor();
+    }
+    await recordTransition();
     await page.locator('#switch-view').click();
+    await page.locator('#switch-view[aria-checked="false"]').waitFor();
+    await page.locator('#view-flash').waitFor({ state: 'hidden' });
+    assert.deepEqual(await page.evaluate(() => window.transitionSteps), [[0, 'scale(0.76)'], [true, true], ['1', true]]);
+    assert.equal(await page.evaluate(() => window.scrollY), 0);
+    assert.equal(page.url(), base + '/#home');
     assert(await page.locator('#timeline').isHidden());
     assert.equal(await page.locator('#content > section:not([inert])').count(), 4);
 

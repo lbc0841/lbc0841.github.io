@@ -67,6 +67,7 @@ export async function createTerrain(container, onLoss) {
     let pitch = 0;
     let mouseX = 0;
     let mouseY = 0;
+    let centering = false;
     let clock = 0;
     let radius = 0;
     let projected = NaN;
@@ -74,7 +75,7 @@ export async function createTerrain(container, onLoss) {
     const degree = Math.PI / 180;
 
     function aim(event) {
-        if (event.pointerType !== 'mouse') return;
+        if (centering || event.pointerType !== 'mouse') return;
         mouseX = event.clientX * 2 / innerWidth - 1;
         mouseY = 1 - event.clientY * 2 / innerHeight;
     }
@@ -91,6 +92,10 @@ export async function createTerrain(container, onLoss) {
         yaw = approach(yaw, targetYaw - (mouseX*3*degree), yawRate, dt);
         roll = approach(roll, bank, 12, dt);
         pitch = approach(pitch, -mouseY*3*degree, 10, dt);
+        if (centering && Math.abs(error) < .002 && Math.abs(roll) < .002 && Math.abs(pitch) < .002) {
+            yaw = targetYaw;
+            roll = pitch = 0;
+        }
     }
 
     function draw() {
@@ -167,7 +172,16 @@ export async function createTerrain(container, onLoss) {
         get position() {
             return -yaw / step;
         },
+        async settle() {
+            centering = true;
+            center();
+            yawRate = 12;
+            while (running && (yaw !== targetYaw || pitch !== 0 || roll !== 0)) {
+                await new Promise(resolve => requestAnimationFrame(resolve));
+            }
+        },
         move(value, mode = 'jump') {
+            centering = false;
             targetYaw = -value * step;
             yawRate = mode === 'drag' ? 32 : mode === 'wheel' ? 16 : 8;
             if (!running) yaw = targetYaw;

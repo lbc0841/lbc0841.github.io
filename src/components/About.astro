@@ -43,7 +43,7 @@ function flatten(skill: Skill): Skill[] {
         <div>
             <h3 data-enter="title" class="py-3">SKILLS / 技能與工具</h3>
             <ul class="grid grid-cols-2 gap-3">
-                {skills.children.flatMap(flatten).map(skill => (
+                {skills.map(skill => (
                     <li data-enter="card" class="skill flex items-center gap-2">
                         <img class="size-6 rounded bg-zinc-700 p-0.5" src={skill.logo} loading="lazy" alt="" />
                         {skill.name}

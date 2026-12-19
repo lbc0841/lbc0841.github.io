@@ -2,6 +2,7 @@
 import { sections } from '../data/site';
 ---
 
+<div id="view-flash" hidden aria-hidden="true" class="fixed -inset-1/2 z-[1100] touch-none bg-white opacity-0"></div>
 <div id="scene" hidden class="fixed inset-0 z-10 isolate overflow-clip bg-black" aria-label="3D 章節輪播" role="region">
     <div id="orbit" class="absolute inset-0 touch-pan-y touch-pinch-zoom select-none">
         {sections.map(({ title }, index) => (
@@ -34,8 +35,17 @@ import { sections } from '../data/site';
 <button id="exit-section" hidden class="control fixed bottom-5 left-1/2 z-20 -translate-x-1/2 bg-black/95 text-sm">← BACK TO INDEX</button>
 
 <style is:global>
-    html:has(body[data-view="3d"]) {
+    html:has(body[data-view="3d"]), html[data-view-transition] {
         overflow: hidden;
+    }
+
+    html[data-view-transition="shrink"] body:not([data-view="3d"]) #content {
+        height: 100dvh;
+        overflow: clip;
+    }
+
+    html[data-view-transition="shrink"] footer {
+        display: none;
     }
 
     body[data-view="3d"] {
