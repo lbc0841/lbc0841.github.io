@@ -1,0 +1,11 @@
+---
+import { social } from '../data/site';
+---
+
+<footer data-enter class="shell flex flex-wrap justify-between gap-5 border-t border-white/20 py-8 text-sm text-zinc-300" lang="en">
+    <span>Powered by Astro / © {new Date().getFullYear()} lbc</span>
+    <div class="flex gap-5">
+        {social.map(link => <a href={link.url}>{link.name} ↗</a>)}
+        <a href="/#home">Home ↑</a>
+    </div>
+</footer>

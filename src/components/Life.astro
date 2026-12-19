@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import interests from '../data/live.json';
+import { imageFor } from '../data/site';
+---
+
+<noscript>
+    <ul class="my-auto space-y-4 py-8">
+        {interests.map(item => (
+            <li><a href={item.image} class="text-ice">{item.name} ↗</a> · {item.description}</li>
+        ))}
+    </ul>
+</noscript>
+<div id="life-cards" hidden class="my-auto grid gap-4 py-8 sm:grid-cols-2 lg:flex">
+    {interests.map((item, i) => (
+        <button data-enter="card" data-light class="group scanlines relative h-[clamp(7rem,15svh,10rem)] flex-1 overflow-hidden border-r border-white/70 text-left transition-[flex-grow] duration-500 hover:grow-[1.5] focus-visible:grow-[1.5] sm:h-56 lg:h-[52svh]"
+            aria-haspopup="dialog" aria-controls={'life-' + i}>
+            <Image src={imageFor(item.image)} alt="" loading="lazy" widths={[360, 720, 1080]} sizes="(min-width: 1024px) 32vw, 90vw"
+                class="size-full object-cover brightness-75 transition duration-500 group-hover:scale-105 group-hover:brightness-100" />
+            <span class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/15 to-transparent"></span>
+            <span class="absolute inset-x-5 bottom-5 flex items-end justify-between text-2xl" lang="en">
+                <span><small class="eyebrow block">0{i + 1}</small>{item.name}</span>
+                <span class="plus" aria-hidden="true">＋</span>
+            </span>
+        </button>
+    ))}
+</div>
+{interests.map((item, i) => (
+    <dialog id={'life-' + i} class="w-xl p-5" aria-labelledby={'interest-' + i}>
+        <form method="dialog" class="mb-4 flex items-center justify-between">
+            <h3 class="font-display text-xl" id={'interest-' + i}>{item.name}</h3>
+            <button class="control" aria-label="關閉">×</button>
+        </form>
+        <Image src={imageFor(item.image)} alt={item.label} width={960} class="w-full" loading="lazy" />
+        <p class="mt-5 text-xl text-ice">{item.label}</p>
+        <p class="my-3 leading-7">{item.description}</p>
+        <div class="flex flex-wrap gap-3 border-t border-white/20 pt-4 text-zinc-300">
+            {item.tags.map(tag => <span>#{tag}</span>)}
+        </div>
+    </dialog>
+))}
+
+<script>
+    document.getElementById('life-cards')!.hidden = false;
+    document.querySelectorAll('button[aria-controls^="life-"]').forEach(button => {
+        const dialog = document.getElementById(button.getAttribute('aria-controls')!) as HTMLDialogElement;
+        button.addEventListener('click', () => dialog.showModal());
+        dialog.addEventListener('click', event => {
+            if (event.target !== dialog) return;
+            const { left, right, top, bottom } = dialog.getBoundingClientRect();
+            if (event.clientX < left || event.clientX > right ||
+                event.clientY < top || event.clientY > bottom) dialog.close();
+        });
+    });
+</script>

@@ -1,0 +1,21 @@
+---
+import Archive from '../../layouts/Archive.astro';
+import { notes } from '../../data/site';
+---
+
+<Archive title="ARTICLES" label="03 / Writing" description="升學考題、學習紀錄和日常隨筆。">
+    <ul class="divide-y divide-white/20 border-y border-white/20">
+        {notes.map(note => (
+            <li data-enter>
+                <a href={'/articles/' + note.slug + '/'} class="hud-row grid items-center gap-3 py-7 md:grid-cols-[12rem_1fr_auto]">
+                    <time class="text-ice">{note.date}</time>
+                    <div>
+                        <h2 class="text-xl">{note.title}</h2>
+                        <p class="mt-2 text-zinc-300">{note.desc}</p>
+                    </div>
+                    <span>{note.category} →</span>
+                </a>
+            </li>
+        ))}
+    </ul>
+</Archive>

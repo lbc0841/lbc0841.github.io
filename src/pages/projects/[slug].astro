@@ -1,0 +1,30 @@
+---
+import Archive from '../../layouts/Archive.astro';
+import projects from '../../data/projects.json';
+
+export function getStaticPaths() {
+    return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+---
+
+<Archive title={project.title} label={project.date + ' / ' + project.desc} description={project.intro}
+    back="/projects/" parent="Projects">
+    <div class="grid gap-8 border-t border-white/25 py-8 md:grid-cols-[2fr_1fr]">
+        <article data-enter class="space-y-6">
+            <h2 class="text-xl text-ice">01 / 設計動機</h2>
+            <p class="leading-8">{project.challenge}</p>
+            <h2 class="text-xl text-ice">02 / 成果</h2>
+            <p class="leading-8">{project.result}</p>
+        </article>
+        <aside data-enter>
+            <p class="eyebrow">Tech Stack</p>
+            <p class="my-5 text-lg">{project.stack.join(' / ')}</p>
+            <div class="flex flex-wrap gap-3">
+                <a class="control text-ice" href={project.url}>Demo ↗</a>
+                <a class="control" href={project.source}>GitHub ↗</a>
+            </div>
+        </aside>
+    </div>
+</Archive>

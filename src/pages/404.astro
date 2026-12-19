@@ -2,7 +2,23 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout>
-	<h1 class="text-4xl font-bold text-center mt-40">404 - Page Not Found</h1>
-    <a href="/" class="text-zinc-500 hover:underline text-center block mt-4">Back to Home</a>
+<Layout title="404 / ICRACK" description="找不到這個頁面。">
+    <main id="content" class="shell grid min-h-svh place-content-center text-center">
+        <p class="eyebrow">System / Page not found</p>
+        <h1 class="glitch my-8 font-display text-8xl font-bold" aria-label="404" data-text="404">404</h1>
+        <p class="mb-8">找不到這個頁面，網址可能已變更。</p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a class="control" href="/" id="previous">← 上一頁</a>
+            <a class="control text-ice" href="/">回到首頁</a>
+        </div>
+    </main>
 </Layout>
+
+<script>
+    document.querySelector('#previous')?.addEventListener('click', event => {
+        if (history.length > 1) {
+            event.preventDefault();
+            history.back();
+        }
+    });
+</script>

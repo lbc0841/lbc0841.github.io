@@ -3,6 +3,16 @@
         "title": "ZJANS",
         "desc": "ZeroJudge 題解站",
         "url": "https://lbc0841.github.io/zjans",
-        "date": "2026-02-03"
+        "date": "2026-02-03",
+        "slug": "zjans",
+        "source": "https://github.com/lbc0841/zjans",
+        "stack": [
+            "Astro",
+            "JavaScript",
+            "C++"
+        ],
+        "intro": "從題意簡述、難度分級到多種解法，讓練習 ZeroJudge 的人可以對照自己的思路。",
+        "challenge": "題目敘述很長，初學者不容易判斷從哪題開始。站內用四個難度分級，將題意濃縮成輸入與輸出，再列出參考程式。",
+        "result": "提供使用指南、題解索引與部分題目的多種解法及評分結果。多數題目以 C++ 參考程式為主。"
     }
 ]

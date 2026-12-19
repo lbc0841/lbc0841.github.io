@@ -2,21 +2,37 @@
     {
         "name": "Game",
         "image": "/img/live/game.jpg",
-        "description": "你 AP 了，就一定 AP 了吧！ —— Phigros Tips"
+        "description": "你 AP 了，就一定 AP 了吧！ —— Phigros Tips",
+        "label": "Game",
+        "tags": [
+            "(更多內容正在施工中)"
+        ]
     },
     {
         "name": "Music",
         "image": "/img/live/music.jpg",
-        "description": "X X XXX"
+        "description": "都過來跟我一起洗耳朵",
+        "label": "Music",
+        "tags": [
+            "(更多內容正在施工中)"
+        ]
     },
     {
         "name": "Anime",
         "image": "/img/live/anime.jpg",
-        "description": "喜歡的動畫與電影，好看愛看一直看"
+        "description": "動畫與電影，好看愛看一直看",
+        "label": "Anime",
+        "tags": [
+            "(更多內容正在施工中)"
+        ]
     },
     {
         "name": "Food",
         "image": "/img/live/food.jpg",
-        "description": "啊真香，嘶↗嘶嘶呲(暴風吸入)呲咻↗↘～～ "
+        "description": "啊真香，嘶↗嘶嘶呲(暴風吸入)呲咻↗↘～～ ",
+        "label": "Food",
+        "tags": [
+            "(更多內容正在施工中)"
+        ]
     }
 ]

@@ -1,47 +1,55 @@
 ---
-import "../styles/global.css";
-import "../styles/border.css";
+import '../styles/global.css';
+import Background from '../components/background.astro';
+import { social } from '../data/site';
 
-const { title = "ICRACK", description = "程式．生活．學習，Astro × GitHub Pages 搭建的個人部落格", canonical = "https://lbc0841.github.io/" } = Astro.props;
-const themeColor = "#0b171d"; 
-const favicon = "/icrack41-blog/favicon.svg";
+const {
+    title = 'ICRACK | 程式、繪畫與生活',
+    description = 'ICRACK 的個人網站，收錄程式專案、手繪作品、學習筆記與生活紀錄。',
+    image = '/share.png',
+} = Astro.props;
+
+const isError = Astro.url.pathname === '/404/';
+const canonical = new URL(isError ? '/404.html' : Astro.url.pathname, Astro.site);
+const preview = new URL(image, Astro.site);
+const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'ICRACK',
+    url: Astro.site,
+    sameAs: social.filter(link => link.name === 'GitHub').map(link => link.url),
+};
 ---
 
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-
-		<meta name="theme-color" content={themeColor}>
-
-		<!-- favicon -->
-		<link rel="canonical" href={canonical}>
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-
-		<!-- font: Share+Tech+Mono -->
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap">
-
-		<!-- KaTeX -->
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-
-		<!-- font-awesome -->
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" 
-			integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" 
-			crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-		<!-- lottie -->
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
-
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-		<meta name="description" content={description}>
-	</head>
-
-	<body>
-		<slot />
-	</body>
-
-	<script src="../scripts/anim.js"/>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#050505" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        {isError ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="sitemap" href="/sitemap.xml" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="zh_TW" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={preview} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={preview} />
+        {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" />
+    </head>
+    <body>
+        <a class="fixed top-2 left-2 z-50 -translate-y-24 bg-black p-3 focus:translate-y-0" href="#content">跳到內容</a>
+        <Background />
+        <slot />
+        <script src="../scripts/motion.ts"></script>
+    </body>
 </html>

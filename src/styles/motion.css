@@ -1,0 +1,185 @@
+nav a, footer a, .hud-link {
+    position: relative;
+}
+
+:is(nav a, footer a, .hud-link):not(.control)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 10%;
+    height: 1px;
+    background: var(--color-ice);
+    box-shadow: 0 0 7px #a2f4fd88;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .32s ease;
+}
+
+:is(nav a, footer a, .hud-link):is(:hover, :focus-visible, [aria-current]):not(.control)::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+#switch-view span {
+    transition: background-color .28s, color .28s;
+}
+
+#switch-view:is(:hover, :focus-visible) span {
+    color: var(--color-ice);
+}
+
+.control {
+    position: relative;
+    overflow: hidden;
+    transition: color .25s, border-color .25s, background .25s, box-shadow .3s, transform .25s;
+}
+
+.control::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, #a2f4fd30, transparent 75%);
+    transform: translateX(-110%);
+    pointer-events: none;
+}
+
+.control:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+    box-shadow: inset 0 0 14px #a2f4fd14, 0 4px 16px #a2f4fd12;
+}
+
+.control:is(:hover, :focus-visible)::before {
+    animation: sweep .65s ease-out;
+}
+
+:is(.control, [data-light]):active {
+    transform: scale(.98);
+}
+
+.hud-row {
+    background: linear-gradient(90deg, #a2f4fd13, transparent) no-repeat;
+    background-size: 0 100%;
+    transition: background-size .45s, color .3s, opacity .3s;
+}
+
+.hud-row > :first-child, .skill img, .skill, .friend h3 {
+    transition: transform .35s cubic-bezier(.2,.75,.2,1), color .3s, box-shadow .3s;
+}
+
+.hud-row:is(:hover, :focus-visible) {
+    background-size: 100% 100%;
+    opacity: 1;
+}
+
+.hud-row:is(:hover, :focus-visible) > :first-child,
+.friend:is(:hover, :focus-visible) h3 {
+    transform: translateX(6px);
+}
+
+.skill:hover {
+    color: var(--color-ice);
+    transform: translateX(4px);
+}
+
+.skill:hover img {
+    transform: rotate(-9deg) scale(1.16);
+    box-shadow: 0 0 12px #a2f4fd44;
+}
+
+[data-light] {
+    position: relative;
+    transition-property: color, border-color, flex-grow, transform, box-shadow;
+    transition-duration: .42s;
+}
+
+[data-light]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(190px circle at var(--light-x, 50%) var(--light-y, 50%), #a2f4fd26, transparent);
+    opacity: 0;
+    transition: opacity .32s;
+}
+
+[data-light]:is(:hover, :focus-visible)::before {
+    opacity: 1;
+}
+
+[data-light] img {
+    transition: scale .55s, translate .5s, filter .4s;
+}
+
+[data-light]:is(:hover, :focus-visible) img {
+    scale: 1.075;
+    translate: var(--pan-x, 0) var(--pan-y, 0);
+}
+
+.frame::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        linear-gradient(white 0 0) left top / 18px 1px,
+        linear-gradient(white 0 0) left top / 1px 18px,
+        linear-gradient(white 0 0) right bottom / 18px 1px,
+        linear-gradient(white 0 0) right bottom / 1px 18px;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(.88);
+    transition: opacity .3s, transform .45s;
+}
+
+[data-light]:is(:hover, :focus-visible) .frame::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+[data-light] .plus {
+    transition: rotate .45s, color .3s;
+}
+
+[data-light]:is(:hover, :focus-visible) .plus {
+    rotate: 90deg;
+    color: var(--color-ice);
+}
+
+#life-cards button:is(:hover, :focus-visible) small {
+    animation: signal .45s ease-out;
+}
+
+[data-enter="title"] > span:last-child {
+    transform-origin: left;
+    transition: transform .4s, background-color .4s;
+}
+
+[data-enter="title"]:hover > span:last-child {
+    transform: scaleX(1.55);
+    background-color: var(--color-ice);
+}
+
+.glitch:hover {
+    text-shadow: -5px 0 #ff1744, 5px 0 #00e5ff, 0 0 26px #a2f4fd55;
+}
+
+dialog[open]::backdrop {
+    animation: dim .3s ease-out;
+}
+
+dialog[open] > :is(img, p, div:not(#screen)) {
+    animation: enter .42s .08s backwards;
+}
+
+@keyframes sweep {
+    to { transform: translateX(110%); }
+}
+
+@keyframes signal {
+    from { letter-spacing: .6em; opacity: .4; }
+}
+
+@keyframes dim {
+    from { opacity: 0; }
+}

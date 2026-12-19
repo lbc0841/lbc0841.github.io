@@ -1,0 +1,50 @@
+---
+import { sections } from '../data/site';
+
+const links = [
+    { href: '/', name: 'Home' },
+    { href: '/projects/', name: 'Projects' },
+    { href: '/works/', name: 'Works' },
+    { href: '/articles/', name: 'Articles' },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-100 flex h-16 items-center justify-between bg-black/10 backdrop-blur-[2px] px-5 md:px-8">
+    <a href="#home" class="text-xl font-bold tracking-wide" aria-label="ICRACK 首頁">ICRACK</a>
+    <nav class="flex items-center gap-4 md:gap-7" aria-label="主要導覽" lang="en">
+        <details class="relative md:contents" id="navigation" open>
+            <summary class="flex min-h-11 items-center md:hidden">MENU ☰</summary>
+            <div class="absolute top-full right-0 grid min-w-44 border border-white/25 bg-black/95 px-5 md:static md:flex md:gap-4 lg:gap-6 md:border-0 md:bg-transparent md:px-0">
+                {links.map(link => (
+                    <a href={link.href} class="py-3 text-base lg:text-lg text-zinc-300 uppercase aria-[current=location]:text-ice">
+                        {link.name}
+                    </a>
+                ))}
+            </div>
+        </details>
+        <button id="switch-view" hidden type="button" role="switch" aria-checked="false" aria-label="3D 檢視"
+            class="group flex min-h-11 items-center rounded-sm bg-zinc-700/40">
+            <span class="px-3 py-2 group-aria-[checked=false]:bg-white/20 rounded-sm">2D</span>
+            <span class="px-3 py-2 group-aria-checked:bg-white/20 rounded-sm">3D</span>
+        </button>
+    </nav>
+    <p id="view-status" class="absolute top-full right-5 bg-black text-ice" role="status"></p>
+</header>
+
+<script>
+    const menu = document.querySelector<HTMLDetailsElement>('#navigation')!;
+    const wide = matchMedia('(min-width: 48rem)');
+    const reset = () => menu.open = wide.matches;
+    reset();
+    wide.addEventListener('change', reset);
+    document.addEventListener('click', event => {
+        const target = event.target as Element;
+        if (!menu.contains(target) || target.closest('a')) reset();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.open && !wide.matches) {
+            reset();
+            menu.querySelector('summary')?.focus();
+        }
+    });
+</script>

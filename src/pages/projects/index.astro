@@ -1,0 +1,9 @@
+---
+import Archive from '../../layouts/Archive.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import projects from '../../data/projects.json';
+---
+
+<Archive title="PROJECTS" label="02 / Development" description="程式專案、技術選擇與開發紀錄。">
+    {projects.map(project => <ProjectCard project={project} />)}
+</Archive>

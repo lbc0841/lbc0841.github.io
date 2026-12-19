@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import Archive from '../../layouts/Archive.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import works from '../../data/works.json';
+import { gallery, imageFor } from '../../data/site';
+
+const pieces = gallery.flatMap(group => group.artworks);
+---
+
+<Archive title="WORKS" label="01 / Portfolio" description="從紙上的色鉛筆到螢幕上的程式。">
+    <a data-enter="card" data-light href="/works/artworks/" class="group grid items-center gap-6 border-t border-white/25 py-7 md:grid-cols-2 md:gap-12">
+        <div class="frame relative grid aspect-[2/1] grid-cols-3 gap-1 overflow-hidden border border-white/25 group-hover:border-ice">
+            {pieces.slice(0, 3).map(piece => (
+                <Image src={imageFor(piece.url)} width={480} alt={piece.title} class="h-full min-h-0 w-full object-cover" />
+            ))}
+        </div>
+        <div>
+            <p class="eyebrow">{pieces.length} Artworks</p>
+            <h2 class="my-3 text-2xl">畫集 →</h2>
+            <p class="text-zinc-300">色鉛筆、手繪與塗鴉。</p>
+        </div>
+    </a>
+    <!-- {works.map(work => <ProjectCard project={work} />)} -->
+</Archive>

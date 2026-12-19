@@ -1,0 +1,40 @@
+---
+import { latest, social } from '../data/site';
+
+const month = new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+}).format(new Date(latest));
+---
+
+<div class="flex flex-1 flex-col justify-center py-10 text-center" lang="en">
+    <h1 data-enter="logo" class="glitch mx-auto w-fit font-display text-[clamp(2.6rem,14vw,9rem)] leading-none font-black scale-y-90"
+        aria-label="ICRACK" data-text="ICRACK">ICRACK</h1>
+    <p data-enter class="font-display text-[clamp(.8rem,2vw,1.6rem)] tracking-wider sm:tracking-[0.3rem] text-zinc-500">
+        Just&emsp;a&emsp;Human&emsp;Trying&emsp;to&emsp;Debug&emsp;Life
+    </p>
+    <!-- <p class="eyebrow mt-5">Developer · Artist · Maker</p> -->
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a data-enter href="/works/" class="control min-w-46 border-ice text-ice">Explore Works ↗</a>
+        <a data-enter href="/projects/" class="control min-w-46">View Projects →</a>
+    </div>
+</div>
+<div class="flex flex-wrap items-end justify-between gap-3 pb-3" lang="en">
+    <div data-enter class="border-l-2 pl-4">
+        <span class="eyebrow">Last Update</span>
+        <time datetime={latest} class="mt-1 block text-base sm:text-xl md:text-3xl">{month}</time>
+    </div>
+    
+    <div class="flex flex-col gap-2">
+        {social.map(link => (
+            <a data-enter class="control max-sm:px-2 max-sm:text-sm" href={link.url} target="_blank" rel="noopener noreferrer">{link.name} ↗</a>
+        ))}
+    </div>
+</div>
+
+<span data-enter="fade" class="absolute bottom-12 left-[50%] translate-x-[-50%] eyebrow hidden md:block">
+    Scroll to explore <span class="inline-block animate-bounce">↓</span>
+</span>
+
+<a class="eyebrow mx-auto py-3 md:hidden" href="#about" lang="en">Swipe to explore ↓</a>

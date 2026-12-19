@@ -1,0 +1,17 @@
+---
+import Archive from '../../layouts/Archive.astro';
+import { notes } from '../../data/site';
+
+export function getStaticPaths() {
+    return notes.map(note => ({ params: { slug: note.slug }, props: { note } }));
+}
+
+const { note } = Astro.props;
+---
+
+<Archive title={note.title} label={note.category + ' / ' + note.date} description={note.desc} back="/articles/" parent="Articles">
+    <article data-enter class="max-w-3xl border-t border-white/20 py-8">
+        <p class="mb-8 text-lg leading-9">{note.intro}</p>
+        <a class="control text-ice" href={note.url} target="_blank" rel="noopener noreferrer">在 HackMD 閱讀全文 ↗</a>
+    </article>
+</Archive>

@@ -1,0 +1,74 @@
+---
+import profile from '../assets/img/profile_img.webp';
+import skills from '../data/skill_tree.json';
+import { collections, gallery } from '../data/site';
+import projects from '../data/projects.json';
+
+interface Skill {
+    name: string;
+    logo: string;
+    children?: Skill[];
+}
+
+function flatten(skill: Skill): Skill[] {
+    return [skill, ...(skill.children ?? []).flatMap(flatten)];
+}
+
+
+---
+
+<div class="grid flex-1 items-center gap-10 py-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
+    <div class="space-y-6">
+        <div data-enter class="flex items-center gap-5">
+            <div class="scanlines relative shrink-0 border border-white/40 p-1">
+                <img src={profile.src} alt="ICRACK" class="size-20 md:size-24" loading="lazy" />
+            </div>
+            <div>
+                <p class="text-2xl font-bold">ICRACK</p>
+                <p class="mt-1 text-zinc-500">MBTI · INTP</p>
+                <p class="text-zinc-500">生日 · 愚人節</p>
+            </div>
+        </div>
+
+        <blockquote data-enter class="border-l border-ice pl-4 text-ice font-bold">梭哈，是種智慧 / 賭狗，應有盡有</blockquote>
+        
+        <div data-enter class="text-sm">
+            <p class="mt-2">APCS | 觀念 <b class="text-ice">4</b> 實作 <b class="text-ice">3</b></p>
+            <p class="mt-2">工業電子 | <b class="text-ice">丙級</b></p>
+            <p class="mt-2">數位電子 | <b class="text-ice">乙級</b></p>
+        </div>
+
+        <div class="w-full h-px bg-white/20"></div>
+
+        <div>
+            <h3 data-enter="title" class="py-3">SKILLS / 技能與工具</h3>
+            <ul class="grid grid-cols-2 gap-3">
+                {skills.children.flatMap(flatten).map(skill => (
+                    <li data-enter="card" class="skill flex items-center gap-2">
+                        <img class="size-6 rounded bg-zinc-700 p-0.5" src={skill.logo} loading="lazy" alt="" />
+                        {skill.name}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </div>
+    <div class="space-y-6">
+        {collections.map(collection => (
+            <div data-enter class="border-l-2 hover:shadow-[-3px_0_0_white] border-white/25 hover:border-white pl-4 md:pl-7 duration-300">
+                <div class="flex items-center justify-between gap-2" lang="en">
+                    <h3 class="text-xl tracking-wider uppercase">&gt; {collection.name}</h3>
+                    <a class="hud-link py-3 text-ice opacity-80 hover:opacity-100" href={collection.href}>View all →</a>
+                </div>
+                {collection.items.slice(0, 2).map(item => (
+                    <a class="hud-row group flex flex-wrap justify-between gap-2 border-t border-white/10 py-3 opacity-70 hover:opacity-100 duration-300" href={item.href}>
+                        <div>
+                            <p class="text-lg">{item.title}</p>
+                            <p class="mt-1 text-sm text-zinc-500">{item.desc}</p>
+                        </div>
+                        <time class="text-sm text-zinc-500">{item.date}</time>
+                    </a>
+                ))}
+            </div>
+        ))}
+    </div>
+</div>

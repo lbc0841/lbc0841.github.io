@@ -1,0 +1,26 @@
+---
+import Layout from './Layout.astro';
+import Footer from '../components/Footer.astro';
+
+const { title, label, description, back = '/', parent = 'Home', image } = Astro.props;
+---
+
+<Layout title={title + ' / ICRACK'} description={description} image={image}>
+    <main id="content" class="shell min-h-[90svh] pb-14">
+        <nav class="flex flex-wrap items-center justify-between gap-3 border-b border-white/20 py-4" aria-label="頁面導覽">
+            <a href={back} class="eyebrow py-3">← Back to {parent}</a>
+            <div class="flex flex-wrap gap-5" lang="en">
+                <a href="/works/">Works</a>
+                <a href="/projects/">Projects</a>
+                <a href="/articles/">Articles</a>
+            </div>
+        </nav>
+        <header class="py-9 md:py-12">
+            <p data-enter class="eyebrow mb-4 text-ice">{label}</p>
+            <h1 data-enter="title" class="font-display text-[clamp(1.8rem,5.3vw,4.8rem)] leading-tight font-bold wrap-anywhere">{title}</h1>
+            <p data-enter class="mt-4 max-w-3xl leading-7 text-zinc-300">{description}</p>
+        </header>
+        <slot />
+    </main>
+    <Footer />
+</Layout>
