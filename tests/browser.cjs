@@ -174,7 +174,7 @@ async function verify(browser, width, height) {
     await page.locator('#switch-view').click();
     await page.locator('#switch-view[aria-checked="false"]').waitFor();
     await page.locator('#view-flash').waitFor({ state: 'hidden' });
-    assert.deepEqual(await page.evaluate(() => window.transitionSteps), [[0, 'scale(0.76)'], [true, true], ['1', true]]);
+    assert.deepEqual(await page.evaluate(() => window.transitionSteps), [[0, 'translateY(20px)'], [true, true], ['1', true]]);
     assert.equal(await page.evaluate(() => window.scrollY), 0);
     assert.equal(page.url(), base + '/#home');
     assert(await page.locator('#timeline').isHidden());
