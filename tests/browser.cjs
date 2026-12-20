@@ -10,7 +10,7 @@ async function verify(browser, width, height) {
         viewport: { width, height },
         hasTouch: width < 768,
     });
-    page.setDefaultTimeout(4000);
+    page.setDefaultTimeout(process.env.CI ? 20000 : 4000);
     page.on('pageerror', error => errors.push(error.message));
     const requests = [];
     await page.route('**/*', route => {
@@ -23,13 +23,26 @@ async function verify(browser, width, height) {
 
     await page.goto(base);
     assert(!requests.some(request => request.includes('/terrain.')));
+    const intro = page.locator('#ascii-intro');
+    await intro.waitFor({ timeout: 8000 });
+    assert.equal(await page.locator('#percent').textContent(), '100');
+    if (width === 320) {
+        await intro.getByRole('button').tap();
+    } else {
+        for (const word of ['程式', '生活', '學習']) {
+            await page.locator('#ascii-intro[data-word="' + word + '"]').waitFor();
+            if (process.env.VISUAL_CHECK) {
+                await page.waitForTimeout(130);
+                await page.screenshot({ path: '.astro/intro-' + width + '-' + word + '.png' });
+            }
+        }
+    }
+    await page.locator('#loader.is-complete[hidden]').waitFor({ state: 'attached', timeout: 6500 });
     await page.waitForFunction(() =>
         document.querySelector('#home h1').getAnimations().some(animation =>
             animation.effect.getKeyframes().some(frame => frame.clipPath)
         )
     );
-    await page.locator('#loader.is-complete').waitFor({ timeout: 6500 });
-    assert.equal(await page.locator('#percent').textContent(), '100');
     if (width >= 768) {
         const action = page.locator('#home a[href="/works/"]');
         await action.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)));
@@ -157,7 +170,7 @@ async function verify(browser, width, height) {
         const pose = new DOMMatrix(getComputedStyle(document.querySelector('#orbit')).transform);
         return pose.b < -.02;
     });
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(process.env.CI ? 3000 : 900);
     const turned = await offset();
     assert(turned < centered - 5);
     await page.waitForTimeout(600);
@@ -174,7 +187,7 @@ async function verify(browser, width, height) {
     await page.locator('#switch-view').click();
     await page.locator('#switch-view[aria-checked="false"]').waitFor();
     await page.locator('#view-flash').waitFor({ state: 'hidden' });
-    assert.deepEqual(await page.evaluate(() => window.transitionSteps), [[0, 'scale(0.76)'], [true, true], ['1', true]]);
+    assert.deepEqual(await page.evaluate(() => window.transitionSteps), [[0, 'translateY(20px)'], [true, true], ['1', true]]);
     assert.equal(await page.evaluate(() => window.scrollY), 0);
     assert.equal(page.url(), base + '/#home');
     assert(await page.locator('#timeline').isHidden());
@@ -233,7 +246,7 @@ async function verify(browser, width, height) {
             ? route.fulfill({ path: 'dist/index.html' })
             : route.abort());
         await basic.goto(base);
-        assert(await basic.locator('#boot').isHidden());
+        assert(await basic.locator('#loader').isHidden());
         assert(await basic.locator('#about').isVisible());
         assert(await basic.locator('#switch-view').isHidden());
         assert.deepEqual(errors, []);

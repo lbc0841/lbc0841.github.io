@@ -1,0 +1,15 @@
+<div id="ascii-intro" hidden class="absolute inset-0 z-10 overflow-hidden bg-black text-white">
+    <canvas class="absolute inset-0 size-full" role="img" aria-label="程式、生活、學習"></canvas>
+    <div class="absolute inset-x-[6%] top-[6%] flex items-center justify-between text-xs tracking-[.18em]">
+        <span>ICRACK</span>
+        <span class="text-zinc-400"><span data-counter class="text-white">01</span> / 03</span>
+    </div>
+    <div class="absolute inset-x-[6%] bottom-[5%] flex items-center justify-between">
+        <div class="flex gap-2" aria-hidden="true">
+            {[0, 1, 2].map(() => <span data-segment class="h-px w-7 bg-white/30 sm:w-12"></span>)}
+        </div>
+        <button type="button" class="min-h-11 text-xs tracking-[.16em] text-zinc-400 hover:text-white">
+            SKIP ↗
+        </button>
+    </div>
+</div>

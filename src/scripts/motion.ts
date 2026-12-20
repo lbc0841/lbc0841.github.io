@@ -66,14 +66,14 @@ function observe() {
 }
 
 // Leave content visible by default, and play the first sequence after the boot screen.
-const boot = document.getElementById('boot');
-if (boot && !boot.hidden) {
+const boot = document.getElementById('loader');
+if (boot && !boot.classList.contains('is-complete')) {
     const ready = new MutationObserver(() => {
-        if (!boot.hidden) return;
+        if (!boot.classList.contains('is-complete')) return;
         ready.disconnect();
         observe();
     });
-    ready.observe(boot, { attributes: true, attributeFilter: ['hidden'] });
+    ready.observe(boot, { attributeFilter: ['class'] });
 } else {
     observe();
 }
