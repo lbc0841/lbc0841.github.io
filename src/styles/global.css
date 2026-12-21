@@ -61,7 +61,7 @@
     }
 
     .control {
-        @apply inline-flex min-h-11 items-center justify-center gap-3 border border-white/55 px-4 py-2 tracking-wide hover:border-ice hover:bg-ice/5;
+        @apply inline-flex min-h-8 md:min-h-11 items-center justify-center gap-3 border border-white/55 px-2 py-1 md:px-4 md:py-2 tracking-wide hover:border-ice hover:bg-ice/5;
     }
 
     .eyebrow {

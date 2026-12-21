@@ -1,6 +1,6 @@
-const words = ['程式', '生活', '學習'];
+const words = ['Live', 'Code', 'Design', ''];
 const symbols = '01#%$&@8XWKM+=*<>/?{}[]:;~!^|.-';
-const interval = 380;
+const interval = 540;
 const clamp = (n: number) => Math.max(0, Math.min(n, 1));
 
 // Sample the actual ink bounds so system fonts with different baselines stay centered.
@@ -9,17 +9,26 @@ function sampleWord(word: string) {
     mask.width = 960;
     mask.height = 480;
     const ctx = mask.getContext('2d', { willReadFrequently: true })!;
-    ctx.font = '900 260px "Microsoft JhengHei", "PingFang TC", "Noto Sans CJK TC", sans-serif';
+    ctx.font = '1000 240px "Orbitron", "PingFang TC", "Noto Sans CJK TC", sans-serif';
     ctx.lineWidth = 4;
     ctx.lineJoin = 'round';
     const points = [];
-    for (const [i, letter] of [...word].entries()) {
-        const metrics = ctx.measureText(letter);
-        const x = 240 + i * 480 + (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2;
-        const y = 240 + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
-        ctx.strokeText(letter, x, y);
-        ctx.fillText(letter, x, y);
-    }
+
+    const chars = [...word];
+    const slotWidth = mask.width / chars.length;
+
+    // for (const [i, letter] of chars.entries()) {
+    //     const metrics = ctx.measureText(letter);
+    //     const centerX = slotWidth * (i + 0.5);
+    //     const x = centerX + (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2;
+    //     const y = mask.height / 2 + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
+    //     ctx.strokeText(letter, x, y);
+    //     ctx.fillText(letter, x, y);
+    // }
+    
+    const metrics = ctx.measureText(word);
+    ctx.fillText(word, (mask.width - metrics.width)/2, (mask.height + metrics.actualBoundingBoxAscent)/2 - 20);
+
     const pixels = ctx.getImageData(0, 0, mask.width, mask.height).data;
     for (let y = 5; y < mask.height; y += 10) {
         for (let x = 3; x < mask.width; x += 7) {
@@ -74,7 +83,7 @@ export async function playIntro(root: HTMLElement) {
     const context = canvas.getContext('2d', { alpha: false });
     if (!context) return;
     const ctx = context;
-    const masks = words.map(sampleWord);
+    const masks = words.map(word => sampleWord(word));
     const atlas = glyphAtlas();
     const counter = root.querySelector('[data-counter]')!;
     const segments = root.querySelectorAll<HTMLElement>('[data-segment]');
@@ -125,6 +134,7 @@ export async function playIntro(root: HTMLElement) {
             index > 0 ? clamp(1 - phase / .16) : 0,
             index < words.length - 1 ? clamp((phase - .82) / .18) : 0,
         );
+
         const band = Math.floor(phase * 14);
         const unit = Math.max(scale, .42);
         for (const point of masks[index]) {
@@ -156,7 +166,7 @@ export async function playIntro(root: HTMLElement) {
             let last = -Infinity;
             function render(now: number) {
                 const time = Math.max(0, now - start);
-                if (time >= words.length * interval) return resolve();
+                if (time >= (words.length-0.7) * interval) return resolve();
                 if (now - last >= 30) {
                     paint(time);
                     last = now;

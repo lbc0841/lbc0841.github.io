@@ -16,11 +16,11 @@ const month = new Intl.DateTimeFormat('en-US', {
     </p>
     <!-- <p class="eyebrow mt-5">Developer · Artist · Maker</p> -->
     <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a data-enter href="/works/" class="control min-w-46 border-ice text-ice">Explore Works ↗</a>
-        <a data-enter href="/projects/" class="control min-w-46">View Projects →</a>
+        <a data-enter href="/works/" class="control min-w-20 sm:min-w-46 border-ice text-ice text-xs sm:text-md">Explore Works ↗</a>
+        <a data-enter href="/projects/" class="control min-w-20 sm:min-w-46 text-xs sm:text-md">View Projects →</a>
     </div>
 </div>
-<div class="flex flex-wrap items-end justify-between gap-3 pb-3" lang="en">
+<div class="flex flex-wrap items-end justify-between gap-3" lang="en">
     <div data-enter class="border-l-2 pl-4">
         <span class="eyebrow">Last Update</span>
         <time datetime={latest} class="mt-1 block text-base sm:text-xl md:text-3xl">{month}</time>
@@ -37,4 +37,4 @@ const month = new Intl.DateTimeFormat('en-US', {
     Scroll to explore <span class="inline-block animate-bounce">↓</span>
 </span>
 
-<a class="eyebrow mx-auto py-3 md:hidden" href="#about" lang="en">Swipe to explore ↓</a>
+<a class="eyebrow mx-auto md:hidden translate-y-4" href="#about" lang="en">Swipe to explore ↓</a>

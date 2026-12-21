@@ -5,17 +5,19 @@ const pieces = [...groups].sort((a, b) => b.time.localeCompare(a.time))
 const viewer = document.querySelector<HTMLDialogElement>('#viewer')!;
 const image = document.querySelector<HTMLImageElement>('#art-image')!;
 const stage = document.getElementById('stage')!;
-const zoom = document.getElementById('zoom')!;
-const fullscreen = document.getElementById('fullscreen')!;
+// const zoom = document.getElementById('zoom')!;
+// const fullscreen = document.getElementById('fullscreen')!;
 const message = document.getElementById('share-status')!;
 let index = 0;
 let pushed = false;
 
+/*
 function setZoom(expand: boolean) {
     stage.classList.toggle('expanded', expand);
     zoom.textContent = expand ? '還原' : '放大';
     stage.scrollTo((stage.scrollWidth - stage.clientWidth) / 2, (stage.scrollHeight - stage.clientHeight) / 2);
 }
+*/
 
 function show(i: number) {
     index = (i + pieces.length) % pieces.length;
@@ -28,7 +30,7 @@ function show(i: number) {
     document.getElementById('art-desc')!.textContent = art.desc;
     message.textContent = '';
     if (!viewer.open) viewer.showModal();
-    setZoom(false);
+    // setZoom(false);
     viewer.scrollTop = 0;
 }
 
@@ -90,10 +92,11 @@ stage.addEventListener('touchend', event => {
     start = undefined;
 });
 
-document.getElementById('prev')!.onclick = () => navigate(-1);
-document.getElementById('next')!.onclick = () => navigate(1);
-zoom.onclick = () => setZoom(!stage.classList.contains('expanded'));
+// document.getElementById('prev')!.onclick = () => navigate(-1);
+// document.getElementById('next')!.onclick = () => navigate(1);
+// zoom.onclick = () => setZoom(!stage.classList.contains('expanded'));
 
+/*
 fullscreen.hidden = !document.fullscreenEnabled;
 fullscreen.onclick = async () => {
     try {
@@ -106,7 +109,9 @@ fullscreen.onclick = async () => {
 document.addEventListener('fullscreenchange', () => {
     fullscreen.textContent = document.fullscreenElement ? '退出全螢幕' : '全螢幕';
 });
+*/
 
+/*
 document.getElementById('copy')!.onclick = async () => {
     try {
         await navigator.clipboard.writeText(location.href);
@@ -115,5 +120,7 @@ document.getElementById('copy')!.onclick = async () => {
         message.textContent = location.href;
     }
 };
+*/
+
 window.addEventListener('hashchange', syncHash);
 syncHash();

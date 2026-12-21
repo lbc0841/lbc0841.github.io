@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import Loading from '../components/loading.astro';
+import Loading from '../components/FakeLoading.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Life from '../components/Life.astro';
@@ -25,7 +25,7 @@ const panels = { home: Hero, about: About, life: Life, friends: Friends };
         {sections.map(({ id, title }, index) => {
             const Panel = panels[id as keyof typeof panels];
             return (
-                <section id={id} class="shell flex min-h-svh flex-col pt-20 pb-16" aria-labelledby={id + '-title'}>
+                <section id={id} class="shell flex min-h-svh flex-col pt-20 pb-10" aria-labelledby={id + '-title'}>
                     <div class="panel flex flex-1 flex-col">
                         <h2 data-enter="title" id={id + '-title'} class="flex items-center gap-4 text-lg" lang="en">
                             <span class="text-3xl tracking-wider md:text-4xl">0{index + 1}</span>

@@ -20,8 +20,7 @@ const effects: Record<string, Keyframe[]> = {
     ],
     logo: [
         { opacity: 0, clipPath: 'inset(48% 0)' },
-        { opacity: 1, clipPath: 'inset(30% 0)', offset: .28 },
-        { opacity: 1, clipPath: 'inset(-20%)' },
+        { opacity: 1, clipPath: 'inset(0% 0)', offset: .28 },
     ],
 };
 

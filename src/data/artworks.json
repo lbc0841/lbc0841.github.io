@@ -11,7 +11,7 @@
                 "slug": "colored_pencils_building1"
             },
             {
-                "title": "陽台與窗景",
+                "title": "陽台、窗景",
                 "desc": "",
                 "hours_spent": 6,
                 "url": "/img/artworks/colored_pencils_building2.jpg",
@@ -25,7 +25,7 @@
         "artworks": [
             {
                 "title": "黃昏",
-                "desc": "黃昏\n(由於色鉛筆顏色比較淡，圖片提高過飽和度與對比度，僅供參考)",
+                "desc": "黃昏",
                 "hours_spent": 12,
                 "url": "/img/artworks/colored_pencils_scenery1.jpg",
                 "medium": "色鉛筆",
@@ -33,7 +33,7 @@
             },
             {
                 "title": "雪景",
-                "desc": "色鉛筆顏色很淺，又是雪景，這張其實拿遠看糊成一片，只不過後制過所以看起來比較好\n(由於色鉛筆顏色比較淡，圖片提高過飽和度與對比度，僅供參考)",
+                "desc": "色鉛筆顏色很淺，又是雪景，這張其實拿遠看糊成一片，只不過後制調過對比度所以看起來比較好",
                 "hours_spent": 12,
                 "url": "/img/artworks/colored_pencils_scenery2.jpg",
                 "medium": "色鉛筆",
@@ -41,7 +41,7 @@
             },
             {
                 "title": "光影練習",
-                "desc": "感覺這張光影畫得不錯，我也不知道我怎麼畫出來的\n(由於色鉛筆顏色比較淡，圖片提高過飽和度與對比度，僅供參考)",
+                "desc": "感覺這張光影畫得不錯，我也不知道我怎麼畫出來的",
                 "hours_spent": 14,
                 "url": "/img/artworks/colored_pencils_scenery3.jpg",
                 "medium": "色鉛筆",
@@ -49,7 +49,7 @@
             },
             {
                 "title": "遠景與線條",
-                "desc": "嘗試下奇妙的風格，近景描邊不上色，遠景上色不描邊，神奇\n(由於色鉛筆顏色比較淡，圖片提高過飽和度與對比度，僅供參考)",
+                "desc": "奇妙的風格，近景描邊不上色，遠景上色不描邊，神奇",
                 "hours_spent": 10,
                 "url": "/img/artworks/colored_pencils_scenery4.jpg",
                 "medium": "色鉛筆、簽字筆",
@@ -61,12 +61,44 @@
         "time": "2026",
         "artworks": [
             {
+                "title": "日式木屋、燈籠",
+                "desc": "通識期末，掏出噴筆然後使勁糊",
+                "hours_spent": 20,
+                "url": "/img/artworks/dec21_2026.jpg",
+                "medium": "ibispaint",
+                "slug": "dec21_2026"
+            },
+            {
+                "title": "全家",
+                "desc": "用 krita 在手機上畫根本災難，給我畫破防了，就不畫了",
+                "hours_spent": 17,
+                "url": "/img/artworks/family_mart.jpg",
+                "medium": "krita",
+                "slug": "family_mart"
+            },
+            {
                 "title": "川子跳舞",
                 "desc": "通識課作業，臉型跑掉了完全不像，但我不想改了，想到教授一個業界大佬得看我畫的屎就繃不住\n我在通識課上得到了 76 分的好成績，你也快來試試吧！",
                 "hours_spent": 1.5,
                 "url": "/img/artworks/trump_dancing.jpg",
                 "medium": "手繪",
                 "slug": "trump_dancing"
+            },
+            {
+                "title": "圖書館",
+                "desc": "通識課作業",
+                "hours_spent": 4,
+                "url": "/img/artworks/ntust_library.jpg",
+                "medium": "手繪",
+                "slug": "ntust_library"
+            },
+            {
+                "title": "街景",
+                "desc": "通識課作業",
+                "hours_spent": 4,
+                "url": "/img/artworks/old_street.jpg",
+                "medium": "手繪",
+                "slug": "old_street"
             }
         ]
     }
