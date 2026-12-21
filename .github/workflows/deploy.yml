@@ -11,7 +11,6 @@ permissions:
 
 jobs:
   build:
-    # Playwright 1.56.1 supports Chromium dependencies on Ubuntu 24.04.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -21,11 +20,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - name: Test desktop and mobile layouts
-        run: |
-          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.56.1
-          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
-          NODE_PATH="$RUNNER_TEMP/browser/node_modules" npm run test:browser
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

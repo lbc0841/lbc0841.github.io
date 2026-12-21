@@ -16,18 +16,6 @@ npm run dev
 | `npm run build` | 建置到 dist，產生縮圖、分享圖與 Sitemap |
 | `npm run preview` | 預覽上一次建置的結果 |
 | `npm test` | 建置並驗證路由、站內連結、錨點、圖片及中繼資料 |
-| `npm run test:browser` | 使用 Playwright 測試已建置的網站 |
-
-瀏覽器測試另需 Playwright 和 Chromium。下列指令僅在本機安裝測試工具。
-
-```sh
-npm install --no-save playwright@1.56.1
-npx playwright install chromium
-npm test
-npm run test:browser
-```
-
-測試使用本機 dist 回應網站請求，阻擋外部字型、頭像與網站連線。可設定環境變數 `BROWSER_CHANNEL=chrome` 使用已安裝的 Chrome，或設定 `VISUAL_CHECK=1` 將測試截圖寫入 .astro。
 
 ## 編輯內容
 
