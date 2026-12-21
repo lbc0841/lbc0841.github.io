@@ -29,7 +29,7 @@ async function verify(browser, width, height) {
     if (width === 320) {
         await intro.getByRole('button').tap();
     } else {
-        for (const word of ['程式', '生活', '學習']) {
+        for (const word of ['Live', 'Code', 'Design', '']) {
             await page.locator('#ascii-intro[data-word="' + word + '"]').waitFor();
             if (process.env.VISUAL_CHECK) {
                 await page.waitForTimeout(130);
