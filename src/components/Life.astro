@@ -17,7 +17,7 @@ import { imageFor } from '../data/site';
             aria-haspopup="dialog" aria-controls={'life-' + i}>
             <Image src={imageFor(item.image)} alt="" loading="lazy" widths={[360, 720, 1080]} sizes="(min-width: 1024px) 32vw, 90vw"
                 class="size-full object-cover brightness-75 transition duration-500 group-hover:scale-105 group-hover:brightness-100" />
-            <span class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/15 to-transparent"></span>
+            <span class="absolute inset-0 bg-linear-to-t from-black/95 via-black/15 to-transparent"></span>
             <span class="absolute inset-x-5 bottom-5 flex items-end justify-between text-2xl" lang="en">
                 <span><small class="eyebrow block">0{i + 1}</small>{item.name}</span>
                 <span class="plus" aria-hidden="true">＋</span>
